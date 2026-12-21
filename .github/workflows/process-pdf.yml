@@ -1,0 +1,96 @@
+name: Process Drive PDF to Quiz JSON
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: "Google Drive File ID"
+        required: true
+        type: string
+      job_id:
+        description: "Unique Job ID"
+        required: true
+        type: string
+      max_questions:
+        description: "Max questions (5-60)"
+        required: false
+        default: "20"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-quiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Validate inputs safely
+        env:
+          FILE_ID: ${{ inputs.file_id }}
+          JOB_ID: ${{ inputs.job_id }}
+          MAX_QUESTIONS: ${{ inputs.max_questions }}
+        run: |
+          if ! [[ "$FILE_ID" =~ ^[a-zA-Z0-9_-]{10,120}$ ]]; then
+            echo "::error::Invalid FILE_ID format"
+            exit 1
+          fi
+          if ! [[ "$JOB_ID" =~ ^[a-zA-Z0-9_-]{8,64}$ ]]; then
+            echo "::error::Invalid JOB_ID format"
+            exit 1
+          fi
+          if ! [[ "$MAX_QUESTIONS" =~ ^[0-9]+$ ]]; then
+            echo "::error::Invalid MAX_QUESTIONS format"
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyMuPDF and Requests
+        run: pip install --no-cache-dir pymupdf requests
+
+      - name: Extract PDF and generate quiz JSON
+        env:
+          FILE_ID: ${{ inputs.file_id }}
+          JOB_ID: ${{ inputs.job_id }}
+          MAX_QUESTIONS: ${{ inputs.max_questions }}
+          OUTPUT_PATH: /tmp/quiz_result.json
+        run: python scripts/process_pdf.py
+
+      - name: Publish JSON to results branch
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+        run: |
+          test -f /tmp/quiz_result.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin results >/dev/null 2>&1; then
+            git fetch origin results --depth=1
+            git checkout -B results FETCH_HEAD
+          else
+            git checkout --orphan results
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          mkdir -p results
+          cp /tmp/quiz_result.json "results/${JOB_ID}.json"
+          git add "results/${JOB_ID}.json"
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(result): ${JOB_ID}"
+            for i in 1 2 3; do
+              if git push origin results; then
+                exit 0
+              fi
+              sleep 2
+              git pull --rebase origin results
+            done
+            exit 1
+          fi
