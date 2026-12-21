@@ -1,0 +1,20 @@
+{
+  "name": "StudyDeck PDF — Trắc nghiệm & Đúng/Sai",
+  "short_name": "StudyDeck PDF",
+  "description": "Ôn tập trắc nghiệm nhiều lựa chọn và Đúng/Sai từ PDF công khai trên Google Drive.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
