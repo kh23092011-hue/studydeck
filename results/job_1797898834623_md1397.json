@@ -1,0 +1,270 @@
+{
+  "jobId": "job_1797898834623_md1397",
+  "status": "done",
+  "source": "github-actions-pymupdf",
+  "createdAt": "2026-12-22T00:20:57.875429+00:00",
+  "meta": {
+    "fileId": "16gGyNmu-6vxrOmQkyE5qIrj9akVFj-Lx",
+    "pages": 6,
+    "pagesProcessed": 6,
+    "lessonsFound": 8,
+    "mcqCount": 6,
+    "tfCount": 4,
+    "trimmedCount": 0,
+    "filteredCount": 335,
+    "dedupCount": 5,
+    "warning": ""
+  },
+  "lessons": [
+    {
+      "name": "TRUNG TÂM GDNN - GDTX KHU VỰC 1",
+      "factCount": 1
+    },
+    {
+      "name": "Bài 3 Cấu trúc lớp vỏ electron nguyên tử",
+      "factCount": 1
+    },
+    {
+      "name": "1. Mở đầu",
+      "factCount": 2
+    },
+    {
+      "name": "2. Thành phần của nguyên tử",
+      "factCount": 2
+    },
+    {
+      "name": "3. Nguyên tố hóa học và đồng vị",
+      "factCount": 1
+    },
+    {
+      "name": "4. Tính toán nguyên tử khối trung bình",
+      "factCount": 4
+    },
+    {
+      "name": "5. Lớp vỏ electron và cấu hình electron",
+      "factCount": 10
+    },
+    {
+      "name": "6. Dự đoán tính chất từ cấu hình electron",
+      "factCount": 79
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_1",
+      "type": "mcq",
+      "lesson": "TRUNG TÂM GDNN - GDTX KHU VỰC 1",
+      "title": "Khái niệm: Đơn vị liên kết",
+      "prompt": "Phát biểu nào mô tả đúng về \"Đơn vị liên kết\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "kim loại (có",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "24; 25; 26 amu và phần trăm số nguyên",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Trường TC Kinh tế - Kỹ thuật số 2",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "dược phẩm, phân bón, vật liệu, nhiên liệu, xử lí môi trường",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Đơn vị liên kết: Trường TC Kinh tế - Kỹ thuật số 2"
+    },
+    {
+      "id": "q_2",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: Một nguyên tử trung",
+      "prompt": "Một nguyên tử trung hòa có Z=8, A=16.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Một nguyên tử trung hòa có Z=8, A=16"
+    },
+    {
+      "id": "q_3",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Phương pháp học hóa",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Ā=A₁(1−x)+A₂x, x là tỉ phần đồng vị thứ hai",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Phương pháp học hóa học phù hợp là",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "số thập phân",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "dược phẩm, phân bón, vật liệu, nhiên liệu, xử lí môi trường",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Phương pháp học hóa học phù hợp là"
+    },
+    {
+      "id": "q_4",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Cho nguyên tử X",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Trường TC Kinh tế - Kỹ thuật số 2",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Cho nguyên tử X có Z=12 và nguyên tử Y có Z=17",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "kim loại hay phi kim và giải thích",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "đúng hoặc sai",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Cho nguyên tử X có Z=12 và nguyên tử Y có Z=17"
+    },
+    {
+      "id": "q_5",
+      "type": "tf",
+      "lesson": "1. Mở đầu",
+      "title": "Nhận định: Các nguyên tử có 1, 2, 3 electron lớp…",
+      "prompt": "Các nguyên tử có 1, 2, 3 electron lớp ngoài cùng thường là đặt câu hỏi → đề xuất giả thuyết → lập kế hoạch → tiến hành thí nghiệm, thu dữ liệu.",
+      "answer": false,
+      "explanation": "Sai — nội dung trên đúng ra thuộc về \"Nghiên cứu thường gồm\": Nghiên cứu thường gồm: đặt câu hỏi → đề xuất giả thuyết → lập kế hoạch → tiến hành thí nghiệm, thu dữ liệu"
+    },
+    {
+      "id": "q_6",
+      "type": "mcq",
+      "lesson": "5. Lớp vỏ electron và cấu hình electron",
+      "title": "Khái niệm: Mỗi AO tối đa",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"5. Lớp vỏ electron và cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "24; 25; 26 amu và phần trăm số nguyên",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Mỗi AO tối đa 2 electron",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "kim loại (có",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "nếu cường độ Iᵢ tỉ lệ với số nguyên tử thì aᵢ=Iᵢ/ΣI×100%; không xem cường độ của một",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Mỗi AO tối đa 2 electron"
+    },
+    {
+      "id": "q_7",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: b) Nguyên tử trung",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "bao nhiêu?",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "b) Nguyên tử trung hòa có 12 electron",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "có một phân lớp là 2s",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "electron chuyển động trên các quỹ đạo xác định",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "b) Nguyên tử trung hòa có 12 electron"
+    },
+    {
+      "id": "q_8",
+      "type": "tf",
+      "lesson": "5. Lớp vỏ electron và cấu hình electron",
+      "title": "Nhận định: Lớp n có n",
+      "prompt": "Lớp n có n phân lớp; phân lớp s, p, d, f chứa tối đa 2, 6, 10, 14 electron.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Lớp n có n phân lớp; phân lớp s, p, d, f chứa tối đa 2, 6, 10, 14 electron"
+    },
+    {
+      "id": "q_9",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: Hạt nhân nguyên tử",
+      "prompt": "Hạt nhân nguyên tử gồm hai loại hạt cơ bản nào?.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Hạt nhân nguyên tử gồm hai loại hạt cơ bản nào?"
+    },
+    {
+      "id": "q_10",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: a) Hạt nhân nguyên",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "khối lượng đồng vị (amu), aᵢ là phần trăm số nguyên tử; tổng aᵢ=100%",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "chuyển động trên các đường tròn xác định",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "A = Z + N;  N = A – Z",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "a) Hạt nhân nguyên tử gồm proton và neutron, trừ hạt nhân hydrogen-1 chỉ có một proton",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "a) Hạt nhân nguyên tử gồm proton và neutron, trừ hạt nhân hydrogen-1 chỉ có một proton"
+    }
+  ]
+}
