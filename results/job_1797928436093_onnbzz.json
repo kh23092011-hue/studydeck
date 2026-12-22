@@ -1,0 +1,590 @@
+{
+  "jobId": "job_1797928436093_onnbzz",
+  "status": "done",
+  "source": "github-actions-pymupdf",
+  "createdAt": "2026-12-22T08:34:19.373578+00:00",
+  "meta": {
+    "fileId": "1lsH2V4KnEzrSmStI2OLV7YEfGaR3Lee7",
+    "pages": 26,
+    "pagesProcessed": 26,
+    "lessonsFound": 34,
+    "mcqCount": 12,
+    "tfCount": 8,
+    "trimmedCount": 0,
+    "filteredCount": 1381,
+    "dedupCount": 98,
+    "warning": ""
+  },
+  "lessons": [
+    {
+      "name": "CHƯƠNG 1 : CHẤT – NGUYÊN TỬ – PHÂN TỬ",
+      "factCount": 62
+    },
+    {
+      "name": "A. XSO4 B. X(SO4)3 C. X2(SO4)3 D. X3SO4",
+      "factCount": 1
+    },
+    {
+      "name": "A. S2O2 B.S2O3 C. SO3 D. SO3",
+      "factCount": 4
+    },
+    {
+      "name": "A. P2O3 B. P2O5 C. P4O4 D. P4O10",
+      "factCount": 1
+    },
+    {
+      "name": "A. N2O5 B. NO2 C. NO D. N2O3",
+      "factCount": 5
+    },
+    {
+      "name": "A. XY B. X2Y C. XY2 D. X2Y3",
+      "factCount": 4
+    },
+    {
+      "name": "CHƯƠNG II: PHẢN ỨNG HOÁ HỌC",
+      "factCount": 16
+    },
+    {
+      "name": "C. H2 + O2 -> 2H2O D. 2H2 + O2 -> 2H2O",
+      "factCount": 1
+    },
+    {
+      "name": "C. N2 + H2 ->2NH3 D. N2 + 3H2 ->2NH3",
+      "factCount": 1
+    },
+    {
+      "name": "D. C2H5OH + 3O2 -> CO2 + 6H2O",
+      "factCount": 1
+    },
+    {
+      "name": "C. 4NH3 + O2 -> 4NO + 6H2O D…",
+      "factCount": 1
+    },
+    {
+      "name": "C. 2P + 5O2 -> 2P2O5 D. 4P + 5O2 -> 2P2O5",
+      "factCount": 60
+    },
+    {
+      "name": "5. Dây tóc trong bóng đèn điện nóng và sáng lên…",
+      "factCount": 1
+    },
+    {
+      "name": "5. Nhiệt độ Trái đất nóng lên làm băng ở hai cực…",
+      "factCount": 2
+    },
+    {
+      "name": "5. Cho vôi sống CaO hoà tan vào nước",
+      "factCount": 1
+    },
+    {
+      "name": "CHƯƠNG III: MOL VÀ TÍNH TOÁN HOÁ HỌC",
+      "factCount": 59
+    },
+    {
+      "name": "A. O2 B.H2S C. CO2 D. N2",
+      "factCount": 11
+    },
+    {
+      "name": "A. NO B. N2O C. NO2 D. N2O5",
+      "factCount": 2
+    },
+    {
+      "name": "A. SO B. SO2 C. SO3 D. S2O4",
+      "factCount": 16
+    },
+    {
+      "name": "A. SO2 B. SO3 C. SO4 D. S2O3",
+      "factCount": 9
+    },
+    {
+      "name": "CHƯƠNG IV:OXI- KHÔNG KHÍ",
+      "factCount": 22
+    },
+    {
+      "name": "A.N2O B.NO3 C.P2O5 D. N2O5",
+      "factCount": 36
+    },
+    {
+      "name": "A. SO2 B. SO3 C. S2O D. S2O3",
+      "factCount": 5
+    },
+    {
+      "name": "4. CaCO3 5. Không khí 6. H2O",
+      "factCount": 9
+    },
+    {
+      "name": "A. N2O B. N2O3 C. NO2 D, N2O5",
+      "factCount": 19
+    },
+    {
+      "name": "CHƯƠNG V: HIĐRO- NƯỚC",
+      "factCount": 10
+    },
+    {
+      "name": "B.CO2 + H2O -> H2CO3",
+      "factCount": 70
+    },
+    {
+      "name": "1. Amoniăc 2. Clo 3. Cácbon đioxit 4.Hiđro 5…",
+      "factCount": 12
+    },
+    {
+      "name": "CHƯƠNG VI: DUNG DỊCH",
+      "factCount": 61
+    },
+    {
+      "name": "A. 0,2M B. 0,3M C.0,4M D.0,5M",
+      "factCount": 1
+    },
+    {
+      "name": "A. 1,4M B. 1,5M C. 1,6M D, 1,7M",
+      "factCount": 3
+    },
+    {
+      "name": "A. 0,22M B. 0,23M C.0,24M D. 0,25M",
+      "factCount": 5
+    },
+    {
+      "name": "A. 2,24M B. 1,24M C. 1,84M D.2,5M",
+      "factCount": 42
+    },
+    {
+      "name": "A. 0,05M B. 0,01M C. 0,1M D. 1M",
+      "factCount": 4
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_1",
+      "type": "mcq",
+      "lesson": "CHƯƠNG II: PHẢN ỨNG HOÁ HỌC",
+      "title": "Khái niệm: Câu 1: Hiện tượng",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"CHƯƠNG II: PHẢN ỨNG HOÁ HỌC\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Câu 1: Hiện tượng nào là hiện tượng hoá học trong các hiện tương thiên nhiên sau đây ?",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "(cho rằng nước bay hơi",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "phản ứng hoá học có chất khí thoát ra",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "khoa học nghiên cứu các chất, sự biến đổi và ứng dụng của chúng",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Câu 1: Hiện tượng nào là hiện tượng hoá học trong các hiện tương thiên nhiên sau đây ?"
+    },
+    {
+      "id": "q_2",
+      "type": "mcq",
+      "lesson": "B.CO2 + H2O -> H2CO3",
+      "title": "Khái niệm: Câu 34: Dãy chất",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"B.CO2 + H2O -> H2CO3\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "khoa học nghiên cứu các chất, sự biến đổi và ứng dụng của chúng",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "hỗn hợp đồng nhất của chất tan và dung môi",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Câu 34: Dãy chất nào chỉ toàn bao gồm muối:",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "đơn chất vì nó tinh khiết",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Câu 34: Dãy chất nào chỉ toàn bao gồm muối:"
+    },
+    {
+      "id": "q_3",
+      "type": "mcq",
+      "lesson": "CHƯƠNG V: HIĐRO- NƯỚC",
+      "title": "Khái niệm: Câu 5: Các phản",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"CHƯƠNG V: HIĐRO- NƯỚC\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "tồn tại ở trạng thái tự do",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Câu 5: Các phản ứng cho dưới đây, phản ứng nào là phản ứng oxi hoá- khử?",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "phản ứng hoá học có chất khí thoát ra",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "tồn tại ở dạng hợp chất",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Câu 5: Các phản ứng cho dưới đây, phản ứng nào là phản ứng oxi hoá- khử?"
+    },
+    {
+      "id": "q_4",
+      "type": "mcq",
+      "lesson": "CHƯƠNG VI: DUNG DỊCH",
+      "title": "Khái niệm: Câu 18: Làm bay",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"CHƯƠNG VI: DUNG DỊCH\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Câu 18: Làm bay hơi 20g nước từ dung dịch có nồng độ 15% thu được dung dịch có nồng độ 20%",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "đơn chất vì nó tinh khiết",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "phương án nào sau đây?",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "tồn tại ở trạng thái tự do",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Câu 18: Làm bay hơi 20g nước từ dung dịch có nồng độ 15% thu được dung dịch có nồng độ 20%"
+    },
+    {
+      "id": "q_5",
+      "type": "mcq",
+      "lesson": "B.CO2 + H2O -> H2CO3",
+      "title": "Khái niệm: Mg +2HCl -> MgCl2",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"B.CO2 + H2O -> H2CO3\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "khoa học nghiên cứu tính chất vật lí của chất",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "một quá trình hoá học",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Mg +2HCl -> MgCl2 +H2",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "đơn chất vì nó tinh khiết",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Mg +2HCl -> MgCl2 +H2"
+    },
+    {
+      "id": "q_6",
+      "type": "tf",
+      "lesson": "CHƯƠNG IV:OXI- KHÔNG KHÍ",
+      "title": "Nhận định: SO3, CaO, CuO, Fe2O3",
+      "prompt": "SO3, CaO, CuO, Fe2O3 B.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: SO3, CaO, CuO, Fe2O3 B"
+    },
+    {
+      "id": "q_7",
+      "type": "mcq",
+      "lesson": "CHƯƠNG II: PHẢN ỨNG HOÁ HỌC",
+      "title": "Khái niệm: Câu 6: Hiện tượng",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"CHƯƠNG II: PHẢN ỨNG HOÁ HỌC\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Câu 6: Hiện tượng nào sau đâychứng tỏ có phản ứng hoá học xảy ra?",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "khoa học nghiên cứu tính chất và ứng dụng của chất",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "một hỗn hợp chất của 2 nguyên tố là oxi và nitơ",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "hai dạng đơn chất",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Câu 6: Hiện tượng nào sau đâychứng tỏ có phản ứng hoá học xảy ra?"
+    },
+    {
+      "id": "q_8",
+      "type": "tf",
+      "lesson": "C. 2P + 5O2 -> 2P2O5 D. 4P + 5O2 -> 2P2O5",
+      "title": "Nhận định: Câu 32: Khối lượng",
+      "prompt": "Câu 32: Khối lượng C đã cháy không phải là 3kg và khối lượng CO2 thu được là 11kg.",
+      "answer": false,
+      "explanation": "Sai — nhận định đúng là: Câu 32: Khối lượng C đã cháy là 3kg và khối lượng CO2 thu được là 11kg"
+    },
+    {
+      "id": "q_9",
+      "type": "mcq",
+      "lesson": "B.CO2 + H2O -> H2CO3",
+      "title": "Khái niệm: Fe2O3 + 2Al -",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"B.CO2 + H2O -> H2CO3\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "chất làm cho phản ứng hoá học xảy ra nhanh hơn",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Fe2O3 + 2Al - > 2Fe + Al2O3",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "hỗn hợp đồng nhất của chất rắn và chất lỏng",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "một quá trình hoá học",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Fe2O3 + 2Al - > 2Fe + Al2O3"
+    },
+    {
+      "id": "q_10",
+      "type": "mcq",
+      "lesson": "CHƯƠNG VI: DUNG DỊCH",
+      "title": "Khái niệm: Số gam chất tan",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"CHƯƠNG VI: DUNG DỊCH\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "nồng độ cho biết:",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "chất tan và nước là dung môi",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Số gam chất tan có trong 1 lít dung dịch",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "khoa học nghiên cứu tính chất và ứng dụng của chất",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Số gam chất tan có trong 1 lít dung dịch"
+    },
+    {
+      "id": "q_11",
+      "type": "tf",
+      "lesson": "CHƯƠNG III: MOL VÀ TÍNH TOÁN HOÁ HỌC",
+      "title": "Nhận định: Câu 8: Trong 24g",
+      "prompt": "Câu 8: Trong 24g MgO có bao nhiêu phân tử MgO?.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Câu 8: Trong 24g MgO có bao nhiêu phân tử MgO?"
+    },
+    {
+      "id": "q_12",
+      "type": "mcq",
+      "lesson": "B.CO2 + H2O -> H2CO3",
+      "title": "Khái niệm: Câu 9: Axit là",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"B.CO2 + H2O -> H2CO3\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Câu 9: Axit là những chất làm cho quì tím chuyển sang màu nào trong số các màu cho dưới đây?",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "của kim loại nào sau đây?",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "hai dạng đơn chất",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "phản ứng hoá học có chất khí thoát ra",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Câu 9: Axit là những chất làm cho quì tím chuyển sang màu nào trong số các màu cho dưới đây?"
+    },
+    {
+      "id": "q_13",
+      "type": "mcq",
+      "lesson": "A. 1,4M B. 1,5M C. 1,6M D, 1,7M",
+      "title": "Khái niệm: Dữ kiện sau dùng",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"A. 1,4M B. 1,5M C. 1,6M D, 1,7M\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "khoa học nghiên cứu tính chất vật lí của chất",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Dữ kiện sau dùng cho hai câu 23, 24",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "chất làm cho phản ứng hoá học xảy ra nhanh hơn",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "phương án nào sau đây?",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Dữ kiện sau dùng cho hai câu 23, 24"
+    },
+    {
+      "id": "q_14",
+      "type": "tf",
+      "lesson": "B.CO2 + H2O -> H2CO3",
+      "title": "Nhận định: Câu 10: Trong các",
+      "prompt": "Câu 10: Trong các chất dưới đây, chất làm quì tím hoá đỏ là:.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Câu 10: Trong các chất dưới đây, chất làm quì tím hoá đỏ là:"
+    },
+    {
+      "id": "q_15",
+      "type": "tf",
+      "lesson": "B.CO2 + H2O -> H2CO3",
+      "title": "Nhận định: Muốn thu được 22,5g",
+      "prompt": "Muốn thu được 22,5g nước thì thể tích khí H2 (đktc) không cần phải đốt là:.",
+      "answer": false,
+      "explanation": "Sai — nhận định đúng là: Muốn thu được 22,5g nước thì thể tích khí H2 (đktc) cần phải đốt là:"
+    },
+    {
+      "id": "q_16",
+      "type": "tf",
+      "lesson": "A.N2O B.NO3 C.P2O5 D. N2O5",
+      "title": "Nhận định: Câu 26: Trong hợp",
+      "prompt": "Câu 26: Trong hợp chất CuSO4 phần trăm khối lượng của Cu, S, O lần lượt là:.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Câu 26: Trong hợp chất CuSO4 phần trăm khối lượng của Cu, S, O lần lượt là:"
+    },
+    {
+      "id": "q_17",
+      "type": "mcq",
+      "lesson": "CHƯƠNG 1 : CHẤT – NGUYÊN TỬ – PHÂN TỬ",
+      "title": "Khái niệm: Câu 27: Dựa vào",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"CHƯƠNG 1 : CHẤT – NGUYÊN TỬ – PHÂN TỬ\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "khoa học nghiên cứu tính chất và ứng dụng của chất",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "chất được cấu tạo bởi:",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "phản ứng hoá học trong đó một chất sinh ra một chất mới",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "Câu 27: Dựa vào dấu hiêụ nào sau đây để phân biệt phân tử của đơn chất với phân tử của hợp chất?",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Câu 27: Dựa vào dấu hiêụ nào sau đây để phân biệt phân tử của đơn chất với phân tử của hợp chất?"
+    },
+    {
+      "id": "q_18",
+      "type": "tf",
+      "lesson": "A.N2O B.NO3 C.P2O5 D. N2O5",
+      "title": "Nhận định: Câu 22: Nguyên liệu",
+      "prompt": "Câu 22: Nguyên liệu để sản xuất khí O2 trong công nghiệp không phải là phương án nào sau đây:.",
+      "answer": false,
+      "explanation": "Sai — nhận định đúng là: Câu 22: Nguyên liệu để sản xuất khí O2 trong công nghiệp là phương án nào sau đây:"
+    },
+    {
+      "id": "q_19",
+      "type": "tf",
+      "lesson": "CHƯƠNG 1 : CHẤT – NGUYÊN TỬ – PHÂN TỬ",
+      "title": "Nhận định: Câu 36: Hợp chất",
+      "prompt": "Câu 36: Hợp chất Alx(NO3)3 có phân tử khối không phải là 213.",
+      "answer": false,
+      "explanation": "Sai — nhận định đúng là: Câu 36: Hợp chất Alx(NO3)3 có phân tử khối là 213"
+    },
+    {
+      "id": "q_20",
+      "type": "mcq",
+      "lesson": "A. 2,24M B. 1,24M C. 1,84M D.2,5M",
+      "title": "Khái niệm: Câu 39: Nồng độ",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"A. 2,24M B. 1,24M C. 1,84M D.2,5M\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "nồng độ cho biết:",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Câu 39: Nồng độ mol/lít của dung dịch là:",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "khoa học nghiên cứu tính chất vật lí của chất",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "phương án nào sau đây?",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Câu 39: Nồng độ mol/lít của dung dịch là:"
+    }
+  ]
+}
