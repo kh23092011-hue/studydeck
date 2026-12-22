@@ -1,0 +1,486 @@
+{
+  "jobId": "job_1797899072333_bkyui7",
+  "status": "done",
+  "source": "github-actions-pymupdf",
+  "createdAt": "2026-12-22T00:25:10.051366+00:00",
+  "meta": {
+    "fileId": "16gGyNmu-6vxrOmQkyE5qIrj9akVFj-Lx",
+    "pages": 6,
+    "pagesProcessed": 6,
+    "lessonsFound": 8,
+    "mcqCount": 12,
+    "tfCount": 8,
+    "trimmedCount": 0,
+    "filteredCount": 335,
+    "dedupCount": 5,
+    "warning": ""
+  },
+  "lessons": [
+    {
+      "name": "TRUNG TÂM GDNN - GDTX KHU VỰC 1",
+      "factCount": 1
+    },
+    {
+      "name": "Bài 3 Cấu trúc lớp vỏ electron nguyên tử",
+      "factCount": 1
+    },
+    {
+      "name": "1. Mở đầu",
+      "factCount": 2
+    },
+    {
+      "name": "2. Thành phần của nguyên tử",
+      "factCount": 2
+    },
+    {
+      "name": "3. Nguyên tố hóa học và đồng vị",
+      "factCount": 1
+    },
+    {
+      "name": "4. Tính toán nguyên tử khối trung bình",
+      "factCount": 4
+    },
+    {
+      "name": "5. Lớp vỏ electron và cấu hình electron",
+      "factCount": 10
+    },
+    {
+      "name": "6. Dự đoán tính chất từ cấu hình electron",
+      "factCount": 79
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_1",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: b) Nguyên tử trung",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "b) Nguyên tử trung hòa có 12 electron",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "24; 25; 26 amu và phần trăm số nguyên",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "chuyển động trên các đường tròn xác định",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "kim loại hay phi kim và giải thích",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "b) Nguyên tử trung hòa có 12 electron"
+    },
+    {
+      "id": "q_2",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Hạt nhân nguyên tử",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "p = e = Z  tổng số hạt = p + n + e",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "electron chuyển động không theo quỹ đạo xác định",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "có một phân lớp là 2s",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "Hạt nhân nguyên tử gồm hai loại hạt cơ bản nào?",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Hạt nhân nguyên tử gồm hai loại hạt cơ bản nào?"
+    },
+    {
+      "id": "q_3",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: Cho nguyên tử X",
+      "prompt": "Cho nguyên tử X có Z=12 và nguyên tử Y có Z=17.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Cho nguyên tử X có Z=12 và nguyên tử Y có Z=17"
+    },
+    {
+      "id": "q_4",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: a) X có cấu",
+      "prompt": "a) X có cấu hình 1s²2s²2p⁶3s²3p⁵.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: a) X có cấu hình 1s²2s²2p⁶3s²3p⁵"
+    },
+    {
+      "id": "q_5",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Xác định mỗi ý a, b, c, d",
+      "prompt": "Phát biểu nào mô tả đúng về \"Xác định mỗi ý a, b, c, d\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Ā=A₁(1−x)+A₂x, x là tỉ phần đồng vị thứ hai",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "đúng hoặc sai",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "A = Z + N;  N = A – Z",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "24; 25; 26 amu và phần trăm số nguyên",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Xác định mỗi ý a, b, c, d là đúng hoặc sai"
+    },
+    {
+      "id": "q_6",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: c) Lớp thứ nhất",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "c) Lớp thứ nhất có thể chứa tối đa 2 electron",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "có một phân lớp là 2s",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Trường TC Kinh tế - Kỹ thuật số 2",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "electron chuyển động không theo quỹ đạo xác định",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "c) Lớp thứ nhất có thể chứa tối đa 2 electron"
+    },
+    {
+      "id": "q_7",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: b) Theo mô hình hiện đại, electron",
+      "prompt": "Phát biểu nào mô tả đúng về \"b) Theo mô hình hiện đại, electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "dược phẩm, phân bón, vật liệu, nhiên liệu, xử lí môi trường",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "chuyển động trên các đường tròn xác định",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "tập hợp các nguyên tử có cùng",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "nếu cường độ Iᵢ tỉ lệ với số nguyên tử thì aᵢ=Iᵢ/ΣI×100%; không xem cường độ của một",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "b) Theo mô hình hiện đại, electron chỉ chuyển động trên các đường tròn xác định"
+    },
+    {
+      "id": "q_8",
+      "type": "tf",
+      "lesson": "2. Thành phần của nguyên tử",
+      "title": "Nhận định: Mô hình hiện đại",
+      "prompt": "Mô hình hiện đại là p = e = Z  tổng số hạt = p + n + e.",
+      "answer": false,
+      "explanation": "Sai — nội dung trên đúng ra thuộc về \"Nguyên tử trung hòa\": Nguyên tử trung hòa: p = e = Z  tổng số hạt = p + n + e"
+    },
+    {
+      "id": "q_9",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: a) Nguyên tử có",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "a) Nguyên tử có 11 proton",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "nếu cường độ Iᵢ tỉ lệ với số nguyên tử thì aᵢ=Iᵢ/ΣI×100%; không xem cường độ của một",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "kim loại hay phi kim và giải thích",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "p = e = Z  tổng số hạt = p + n + e",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "a) Nguyên tử có 11 proton"
+    },
+    {
+      "id": "q_10",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Tính nguyên tử khối",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "electron chuyển động trên các quỹ đạo xác định",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "đồng vị của nhau? (Mỗi cặp số ghi theo thứ tự Z, A.)",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Tính nguyên tử khối trung bình của magnesium (amu), làm tròn đến hai chữ",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "kim loại (có",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Tính nguyên tử khối trung bình của magnesium (amu), làm tròn đến hai chữ"
+    },
+    {
+      "id": "q_11",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: helium có 2 electron",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "helium có 2 electron",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "electron chuyển động trên các quỹ đạo xác định",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "số thập phân",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "Trường TC Kinh tế - Kỹ thuật số 2",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "helium có 2 electron"
+    },
+    {
+      "id": "q_12",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Khẳng định đúng về",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Khẳng định đúng về số khối và nguyên tử khối là",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "bao nhiêu?",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "số thập phân",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "Trường TC Kinh tế - Kỹ thuật số 2",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Khẳng định đúng về số khối và nguyên tử khối là"
+    },
+    {
+      "id": "q_13",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: Kích thước hạt nhân",
+      "prompt": "Kích thước hạt nhân so với kích thước nguyên tử không phải là.",
+      "answer": false,
+      "explanation": "Sai — nhận định đúng là: Kích thước hạt nhân so với kích thước nguyên tử là"
+    },
+    {
+      "id": "q_14",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Cấu hình electron của",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Cấu hình electron của nguyên tử magnesium (Z=12) là",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "electron chuyển động trên các quỹ đạo xác định",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "có một phân lớp là 2s",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "kim loại (có",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Cấu hình electron của nguyên tử magnesium (Z=12) là"
+    },
+    {
+      "id": "q_15",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: Hai phần cơ bản",
+      "prompt": "Hai phần cơ bản của một nguyên tử là.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Hai phần cơ bản của một nguyên tử là"
+    },
+    {
+      "id": "q_16",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Một đơn vị khối",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "kim loại hay phi kim và giải thích",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "số thập phân",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Một đơn vị khối lượng nguyên tử 1 amu bằng",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "Trường TC Kinh tế - Kỹ thuật số 2",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Một đơn vị khối lượng nguyên tử 1 amu bằng"
+    },
+    {
+      "id": "q_17",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Nguyên tử có cấu",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Nguyên tử có cấu hình 1s²2s²2p⁶ thuộc loại nguyên tố",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "chuyển động trên các đường tròn xác định",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "electron chuyển động không theo quỹ đạo xác định",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "electron chuyển động trên các quỹ đạo xác định",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Nguyên tử có cấu hình 1s²2s²2p⁶ thuộc loại nguyên tố"
+    },
+    {
+      "id": "q_18",
+      "type": "tf",
+      "lesson": "1. Mở đầu",
+      "title": "Nhận định: A. số khối",
+      "prompt": "A. số khối là đặt câu hỏi → đề xuất giả thuyết → lập kế hoạch → tiến hành thí nghiệm, thu dữ liệu.",
+      "answer": false,
+      "explanation": "Sai — nội dung trên đúng ra thuộc về \"Nghiên cứu thường gồm\": Nghiên cứu thường gồm: đặt câu hỏi → đề xuất giả thuyết → lập kế hoạch → tiến hành thí nghiệm, thu dữ liệu"
+    },
+    {
+      "id": "q_19",
+      "type": "tf",
+      "lesson": "4. Tính toán nguyên tử khối trung bình",
+      "title": "Nhận định: Nếu đề cho phép,",
+      "prompt": "Nếu đề cho phép, dùng số khối làm khối lượng gần đúng.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Nếu đề cho phép, dùng số khối làm khối lượng gần đúng"
+    },
+    {
+      "id": "q_20",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: Nguyên tử có cấu",
+      "prompt": "Nguyên tử có cấu hình 1s²2s²2p⁶3s²3p⁵ có số electron lớp ngoài cùng không phải là.",
+      "answer": false,
+      "explanation": "Sai — nhận định đúng là: Nguyên tử có cấu hình 1s²2s²2p⁶3s²3p⁵ có số electron lớp ngoài cùng là"
+    }
+  ]
+}
