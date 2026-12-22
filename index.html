@@ -1043,18 +1043,94 @@
         function detectHeading(line) {
           if (!line || line.length < 4 || line.length > 92) return "";
           if (/^(trang|page)\s*\d+/i.test(line)) return "";
-          if (/[,;]$/.test(line)) return "";
+          if (/^(câu|bài tập|ví dụ|đáp án)\s*\d+/i.test(line)) return "";
+          if (/^[A-D][.):]\s+/i.test(line)) return ""; // Bỏ qua đáp án A. B. C. D.
+          if (/[,;=→+\->]$/.test(line)) return "";
+          if (/(->|=>|→|\s\+\s)/.test(line)) return ""; // Bỏ qua phương trình hóa học
           if (/^(bài|chương|phần|mục|chủ đề|lesson|unit|chapter)\s+([ivxlcdm]+|\d+(?:\.\d+)*)(?:[\s:.\-–]+.*)?$/i.test(line)) {
             return line.replace(/[.:]+$/, "").trim();
           }
           if (/^\d+(?:\.\d+)?[.)]\s+[A-ZÀ-Ỹ]/.test(line) && line.length <= 72 && !/[.!?]$/.test(line)) {
             return line.trim();
           }
-          const letters = line.replace(/[^A-Za-zÀ-ỹ]/g, "");
-          if (letters.length >= 6 && letters.length <= 58 && letters === letters.toUpperCase() && !/[.!?]$/.test(line)) {
-            return line.trim();
-          }
           return "";
+        }
+        function parseExistingQuizPdf(rawText) {
+          const lines = String(rawText || "")
+            .replace(/\r\n?/g, "\n")
+            .split("\n")
+            .map((l) => normalizeVi(l))
+            .filter(Boolean);
+
+          const qStartRe = /^(?:câu|question)\s*(\d+)\s*[:.)\-–]?\s*(.*)$/i;
+          const optRe = /^([A-D])\s*[.)]\s+(.+)$/;
+          const inlineAnswerRe = /^(?:đáp án|da|key|answer)\s*[:.]?\s*([A-D])\b/i;
+
+          // Kiểm tra bảng đáp án ở cuối file (ví dụ: 1A 2B 3C hoặc 41. C)
+          const answerKey = {};
+          const keyPairRe = /(?:^|\s)(\d{1,3})\s*[:.\-]?\s*([A-D])(?=\s|$|,|;)/g;
+          for (let i = Math.max(0, lines.length - 40); i < lines.length; i++) {
+            let m;
+            while ((m = keyPairRe.exec(lines[i])) !== null) {
+              answerKey[m[1]] = m[2].toUpperCase();
+            }
+          }
+
+          const blocks = [];
+          let current = null;
+          let lastOptIdx = -1;
+
+          for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            if (/^(trang|page)\s*\d+/i.test(line)) continue;
+
+            const qm = line.match(qStartRe);
+            if (qm) {
+              if (current && current.options.length >= 2) blocks.push(current);
+              current = {
+                num: qm[1],
+                prompt: qm[2] ? qm[2].trim() : "",
+                options: [],
+                answerLetter: answerKey[qm[1]] || ""
+              };
+              lastOptIdx = -1;
+              continue;
+            }
+            if (!current) continue;
+
+            const am = line.match(inlineAnswerRe);
+            if (am) {
+              current.answerLetter = am[1].toUpperCase();
+              continue;
+            }
+
+            // Hỗ trợ cả 1 dòng chứa nhiều đáp án: "A. ...  B. ...  C. ...  D. ..."
+            const multiOpts = line.split(/\s+(?=[A-D][.)]\s+)/);
+            if (multiOpts.length >= 2 && optRe.test(multiOpts[0])) {
+              for (let k = 0; k < multiOpts.length; k++) {
+                const om = multiOpts[k].match(optRe);
+                if (om) {
+                  current.options.push({ letter: om[1].toUpperCase(), text: om[2].trim() });
+                  lastOptIdx = current.options.length - 1;
+                }
+              }
+              continue;
+            }
+
+            const om = line.match(optRe);
+            if (om) {
+              current.options.push({ letter: om[1].toUpperCase(), text: om[2].trim() });
+              lastOptIdx = current.options.length - 1;
+            } else if (lastOptIdx >= 0) {
+              // Nối phần dòng bị gãy xuống của đáp án hiện tại
+              current.options[lastOptIdx].text += " " + line;
+            } else {
+              // Nối phần dòng bị gãy xuống của câu hỏi
+              current.prompt = (current.prompt ? current.prompt + " " : "") + line;
+            }
+          }
+          if (current && current.options.length >= 2) blocks.push(current);
+          return blocks;
         }
 
         function trimBoundary(text, maxLen) {
@@ -1131,8 +1207,7 @@
           let filteredCount = 0;
           let trimmedCount = 0;
           let dedupCount = 0;
-
-          const skipSubjectRe = /^(lưu ý|ví dụ|chú ý|ghi chú|hình|bảng|câu|nguồn|mục lục|bài tập)/i;
+          const skipSubjectRe = /^(lưu ý|ví dụ|chú ý|ghi chú|hình|bảng|câu|nguồn|mục lục|bài tập|đáp án|[a-d][.)])/i;
 
           for (let i = 0; i < items.length; i++) {
             const item = items[i];
@@ -1218,6 +1293,48 @@
           const text = payload.text || "";
           const targetCount = Math.max(5, Math.min(60, Number(payload.count) || 20));
           const mix = payload.mix || "both";
+          const quizBlocks = parseExistingQuizPdf(text);
+          if (quizBlocks.length >= 3) {
+            const picked = shuffle(quizBlocks).slice(0, targetCount);
+            const questions = picked.map((b, idx) => {
+              const opts = shuffle(
+                b.options.map((o, oi) => ({
+                  id: "o_" + (oi + 1),
+                  text: o.text,
+                  isCorrect: b.answerLetter ? o.letter === b.answerLetter : false
+                }))
+              );
+              const hasKey = Boolean(b.answerLetter);
+              return {
+                id: "q_" + (idx + 1),
+                type: "mcq",
+                lesson: "Đề gốc từ PDF",
+                title: "Câu " + b.num,
+                prompt: b.prompt,
+                options: opts,
+                explanation: hasKey
+                  ? "Đáp án theo tài liệu gốc: " + b.answerLetter
+                  : "PDF không có bảng đáp án kèm theo cho câu này — hãy đối chiếu lại với tài liệu gốc."
+              };
+            });
+
+            return {
+              source: payload.sourceName || "PDF Đề gốc",
+              meta: {
+                pages: payload.pageCount || 1,
+                pagesProcessed: payload.pageCount || 1,
+                lessonsFound: 1,
+                mcqCount: questions.length,
+                tfCount: 0,
+                trimmedCount: 0,
+                filteredCount: 0,
+                dedupCount: 0,
+                warning: payload.warning || "Đã nhận diện PDF là đề trắc nghiệm gốc và giữ nguyên câu hỏi + đáp án A/B/C/D."
+              },
+              lessons: [{ name: "Đề gốc từ PDF", factCount: questions.length }],
+              questions: questions
+            };
+          }
           const extracted = extractFacts(text);
           const facts = shuffle(extracted.facts);
 
