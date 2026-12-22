@@ -1,0 +1,270 @@
+{
+  "jobId": "job_1797898894664_pp6b1v",
+  "status": "done",
+  "source": "github-actions-pymupdf",
+  "createdAt": "2026-12-22T00:22:08.892228+00:00",
+  "meta": {
+    "fileId": "16gGyNmu-6vxrOmQkyE5qIrj9akVFj-Lx",
+    "pages": 6,
+    "pagesProcessed": 6,
+    "lessonsFound": 8,
+    "mcqCount": 6,
+    "tfCount": 4,
+    "trimmedCount": 0,
+    "filteredCount": 335,
+    "dedupCount": 5,
+    "warning": ""
+  },
+  "lessons": [
+    {
+      "name": "TRUNG TÂM GDNN - GDTX KHU VỰC 1",
+      "factCount": 1
+    },
+    {
+      "name": "Bài 3 Cấu trúc lớp vỏ electron nguyên tử",
+      "factCount": 1
+    },
+    {
+      "name": "1. Mở đầu",
+      "factCount": 2
+    },
+    {
+      "name": "2. Thành phần của nguyên tử",
+      "factCount": 2
+    },
+    {
+      "name": "3. Nguyên tố hóa học và đồng vị",
+      "factCount": 1
+    },
+    {
+      "name": "4. Tính toán nguyên tử khối trung bình",
+      "factCount": 4
+    },
+    {
+      "name": "5. Lớp vỏ electron và cấu hình electron",
+      "factCount": 10
+    },
+    {
+      "name": "6. Dự đoán tính chất từ cấu hình electron",
+      "factCount": 79
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_1",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: Tính nguyên tử khối",
+      "prompt": "Tính nguyên tử khối trung bình của magnesium (amu), làm tròn đến hai chữ.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Tính nguyên tử khối trung bình của magnesium (amu), làm tròn đến hai chữ"
+    },
+    {
+      "id": "q_2",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Lớp electron thứ ba",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "24; 25; 26 amu và phần trăm số nguyên",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Lớp electron thứ ba gồm các phân lớp",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "đặt câu hỏi → đề xuất giả thuyết → lập kế hoạch → tiến hành thí nghiệm, thu dữ liệu",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "dược phẩm, phân bón, vật liệu, nhiên liệu, xử lí môi trường",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Lớp electron thứ ba gồm các phân lớp"
+    },
+    {
+      "id": "q_3",
+      "type": "mcq",
+      "lesson": "5. Lớp vỏ electron và cấu hình electron",
+      "title": "Khái niệm: Với Z≤20, điền theo",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"5. Lớp vỏ electron và cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "tổng số proton và neutron; nguyên tử khối không nhất thiết bằng chính xác số khối",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "24; 25; 26 amu và phần trăm số nguyên",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "đặt câu hỏi → đề xuất giả thuyết → lập kế hoạch → tiến hành thí nghiệm, thu dữ liệu",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "Với Z≤20, điền theo thứ tự 1s, 2s,",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Với Z≤20, điền theo thứ tự 1s, 2s,"
+    },
+    {
+      "id": "q_4",
+      "type": "tf",
+      "lesson": "2. Thành phần của nguyên tử",
+      "title": "Nhận định: Nguyên tố hóa học",
+      "prompt": "Nguyên tố hóa học là p = e = Z  tổng số hạt = p + n + e.",
+      "answer": false,
+      "explanation": "Sai — nội dung trên đúng ra thuộc về \"Nguyên tử trung hòa\": Nguyên tử trung hòa: p = e = Z  tổng số hạt = p + n + e"
+    },
+    {
+      "id": "q_5",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Phương pháp học hóa",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Ā=A₁(1−x)+A₂x, x là tỉ phần đồng vị thứ hai",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "tổng số proton và neutron; nguyên tử khối không nhất thiết bằng chính xác số khối",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "khối lượng đồng vị (amu), aᵢ là phần trăm số nguyên tử; tổng aᵢ=100%",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "Phương pháp học hóa học phù hợp là",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Phương pháp học hóa học phù hợp là"
+    },
+    {
+      "id": "q_6",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Kích thước hạt nhân",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Kích thước hạt nhân so với kích thước nguyên tử là",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "dược phẩm, phân bón, vật liệu, nhiên liệu, xử lí môi trường",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "tổng số proton và neutron; nguyên tử khối không nhất thiết bằng chính xác số khối",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "kim loại (có",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Kích thước hạt nhân so với kích thước nguyên tử là"
+    },
+    {
+      "id": "q_7",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: Hai phần cơ bản",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "electron chuyển động không theo quỹ đạo xác định",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "nếu cường độ Iᵢ tỉ lệ với số nguyên tử thì aᵢ=Iᵢ/ΣI×100%; không xem cường độ của một",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Hai phần cơ bản của một nguyên tử là",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "24; 25; 26 amu và phần trăm số nguyên",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Hai phần cơ bản của một nguyên tử là"
+    },
+    {
+      "id": "q_8",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: Trường hợp 4 electron",
+      "prompt": "Trường hợp 4 electron cần xét nguyên tố cụ thể.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Trường hợp 4 electron cần xét nguyên tố cụ thể"
+    },
+    {
+      "id": "q_9",
+      "type": "tf",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Nhận định: Copper có hai đồng",
+      "prompt": "Copper có hai đồng vị bền với khối lượng gần đúng 63 và 65 amu.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Copper có hai đồng vị bền với khối lượng gần đúng 63 và 65 amu"
+    },
+    {
+      "id": "q_10",
+      "type": "mcq",
+      "lesson": "6. Dự đoán tính chất từ cấu hình electron",
+      "title": "Khái niệm: b) Carbon-13 có 7",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"6. Dự đoán tính chất từ cấu hình electron\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "số thập phân",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "phi kim vì có 2 electron lớp ngoài cùng",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "đặt câu hỏi → đề xuất giả thuyết → lập kế hoạch → tiến hành thí nghiệm, thu dữ liệu",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "b) Carbon-13 có 7 neutron",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "b) Carbon-13 có 7 neutron"
+    }
+  ]
+}
