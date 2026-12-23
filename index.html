@@ -24,6 +24,9 @@
       --accent-hover: #1d4ed8;
       --accent-soft: #dbeafe;
       --accent-text: #ffffff;
+      --ai: #6d28d9;
+      --ai-bg: #ede9fe;
+      --ai-border: #c4b5fd;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --ok-border: #86efac;
@@ -57,6 +60,9 @@
       --accent-hover: #0284c7;
       --accent-soft: #0c2c44;
       --accent-text: #ffffff;
+      --ai: #c4b5fd;
+      --ai-bg: #2e1065;
+      --ai-border: #6d28d9;
       --ok: #4ade80;
       --ok-bg: #0f2f1e;
       --ok-border: #166534;
@@ -233,6 +239,23 @@
     .field:last-child { margin-bottom: 0; }
     .field label { font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
 
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--ai);
+      cursor: pointer;
+    }
+
     input[type="text"], input[type="url"], input[type="password"], select, textarea {
       width: 100%;
       background: var(--bg-input);
@@ -281,6 +304,16 @@
       border-color: var(--accent-hover);
     }
 
+    .btn-ai {
+      background: var(--ai-bg);
+      color: var(--ai);
+      border-color: var(--ai-border);
+      font-weight: 700;
+    }
+    .btn-ai:hover:not(:disabled) {
+      border-color: var(--ai);
+    }
+
     .btn-sm { padding: 5px 8px; font-size: 11px; border-radius: 7px; }
 
     .pill {
@@ -300,6 +333,7 @@
     .pill.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
     .pill.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
     .pill.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .pill.ai { background: var(--ai-bg); color: var(--ai); border-color: var(--ai-border); }
     .pill.accent {
       background: var(--accent-soft);
       color: #1d4ed8;
@@ -323,6 +357,7 @@
     .notice.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
     .notice.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
     .notice.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .notice.ai { background: var(--ai-bg); border-color: var(--ai-border); color: var(--ai); }
 
     .hidden { display: none !important; }
 
@@ -576,6 +611,63 @@
             <span class="muted" id="workerCheckResult">Chưa kiểm tra.</span>
           </div>
         </details>
+
+        <details class="panel" style="margin-top:8px;" id="aiPanel">
+          <summary>Cấu hình AI tự giải câu thiếu đáp án (tùy chọn — Gemini API)</summary>
+          <div class="grid-2">
+            <div class="field">
+              <label for="aiModeSelect">Cách gọi AI</label>
+              <select id="aiModeSelect">
+                <option value="direct" selected>Trực tiếp Gemini API (key cá nhân)</option>
+                <option value="worker">Qua Cloudflare Worker (POST /solve)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aiBatchSelect">Số câu gửi mỗi lượt (tiết kiệm quota)</label>
+              <select id="aiBatchSelect">
+                <option value="5">5 câu / lượt (ít bị cắt JSON)</option>
+                <option value="8" selected>8 câu / lượt (cân bằng)</option>
+                <option value="10">10 câu / lượt</option>
+                <option value="12">12 câu / lượt (nhanh nhất)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="aiDirectBox">
+            <div class="grid-2">
+              <div class="field">
+                <label for="aiKeyInput">Gemini API Key (chỉ dùng trên máy bạn)</label>
+                <input type="password" id="aiKeyInput" placeholder="AIza..." autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="aiKeyStorageSelect">Nơi lưu API Key</label>
+                <select id="aiKeyStorageSelect">
+                  <option value="session" selected>Chỉ phiên tab này (sessionStorage — an toàn hơn)</option>
+                  <option value="local">Lưu trên thiết bị này (localStorage)</option>
+                </select>
+              </div>
+            </div>
+            <span class="muted">Key không được gắn vào URL, không xuất ra file JSON/TXT và không đẩy lên GitHub. Chỉ dùng key cá nhân trên thiết bị đáng tin cậy.</span>
+          </div>
+
+          <div class="field" style="margin-top:8px;">
+            <label for="aiModelInput">Model ID</label>
+            <div class="row" style="flex-wrap:nowrap;">
+              <input type="text" id="aiModelInput" list="aiModelList" placeholder="VD: gemini-3.5-flash-lite" autocomplete="off">
+              <datalist id="aiModelList">
+                <option value="gemini-3.5-flash-lite"></option>
+              </datalist>
+              <button type="button" class="btn-sm" id="aiLoadModelsBtn" style="flex-shrink:0;">Tải model khả dụng</button>
+            </div>
+            <span class="muted">Bấm "Tải model khả dụng" để lấy đúng danh sách model đang mở trên API key của bạn.</span>
+          </div>
+
+          <div class="row" style="margin-top:6px;">
+            <button type="button" class="btn-sm btn-ai" id="aiSaveBtn">Lưu cấu hình AI</button>
+            <button type="button" class="btn-sm" id="aiClearKeyBtn">Xóa API Key</button>
+            <span class="muted" id="aiConfigStatus">Chưa bật key AI.</span>
+          </div>
+        </details>
       </section>
 
       <!-- BƯỚC 2: TẠO ĐỀ -->
@@ -605,6 +697,13 @@
               <option value="tf">Chỉ Đúng / Sai</option>
             </select>
           </div>
+        </div>
+
+        <div class="row" style="margin-top:4px; margin-bottom:6px;">
+          <label class="check-row" for="aiAutoSolveChk">
+            <input type="checkbox" id="aiAutoSolveChk" disabled>
+            <span>Tự động gọi AI giải những câu PDF không có đáp án</span>
+          </label>
         </div>
 
         <div class="row" style="margin-top:6px;">
@@ -639,6 +738,7 @@
           <span id="quizHeaderLabel">Câu 1 / 1</span>
           <div class="row">
             <span class="pill accent" id="qTypePill">Nhiều lựa chọn</span>
+            <span class="pill" id="qSourcePill">Đ/A gốc PDF</span>
             <span class="pill" id="qLessonPill">Bài học</span>
             <span class="pill hidden" id="qOrderPill">Giữ thứ tự</span>
           </div>
@@ -646,10 +746,16 @@
 
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
-        <div class="row" style="justify-content:space-between; margin-bottom:4px;">
+        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
           <span class="muted">Đúng: <strong id="liveCorrect">0</strong> • Sai: <strong id="liveWrong">0</strong> • Tự ôn: <strong id="liveUngraded">0</strong></span>
-          <button type="button" class="btn-sm" id="shuffleRestBtn">Xáo lại đề</button>
+          <div class="row">
+            <button type="button" class="btn-sm btn-ai hidden" id="aiSolveBtn">AI giải câu thiếu Đ/A</button>
+            <button type="button" class="btn-sm hidden" id="aiCancelBtn">Dừng AI</button>
+            <button type="button" class="btn-sm" id="shuffleRestBtn">Xáo lại đề</button>
+          </div>
         </div>
+
+        <div id="aiProgressBox" class="notice ai hidden" style="margin-bottom:8px;"></div>
 
         <div class="q-title" id="qTitle"></div>
         <p class="q-prompt" id="qPrompt"></p>
@@ -696,8 +802,10 @@
           </div>
         </div>
         <div id="resUngradedNote" class="notice warn hidden" style="margin-bottom:8px;"></div>
+        <div id="resAiNote" class="notice ai hidden" style="margin-bottom:8px;"></div>
 
         <div class="row" style="margin:8px 0;">
+          <button type="button" class="btn-ai hidden" id="resAiSolveBtn">AI giải &amp; chấm câu Tự ôn</button>
           <button type="button" class="btn-primary" id="retryAllBtn">Xáo &amp; làm lại tất cả</button>
           <button type="button" id="retryWrongBtn">Làm lại câu sai</button>
         </div>
@@ -729,11 +837,18 @@
          ========================================================= */
       const PDFJS_BASE = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174";
       const DEFAULT_WORKER_URL = "https://studydeck.kh23092011.workers.dev";
+      const DEFAULT_AI_MODEL = "gemini-3.5-flash-lite";
       const STORAGE_KEYS = {
         theme: "sd_theme_v2",
         workerUrl: "sd_worker_url_v2",
         appKey: "sd_app_key_v2",
-        lastDeck: "sd_last_deck_v2"
+        lastDeck: "sd_last_deck_v2",
+        aiMode: "sd_ai_mode_v1",
+        aiBatch: "sd_ai_batch_v1",
+        aiModel: "sd_ai_model_v1",
+        aiKeyStorage: "sd_ai_key_storage_v1",
+        aiKey: "sd_ai_key_v1",
+        aiAuto: "sd_ai_auto_v1"
       };
       const DRIVE_ID_RE = /^[a-zA-Z0-9_-]{10,120}$/;
       const LETTERS = ["A", "B", "C", "D", "E"];
@@ -743,6 +858,14 @@
         driveUrl: "",
         workerUrl: "",
         appKey: "",
+        aiMode: "direct",
+        aiBatchSize: 8,
+        aiModel: DEFAULT_AI_MODEL,
+        aiKeyStorage: "session",
+        aiKey: "",
+        aiAutoSolve: false,
+        aiRunning: false,
+        aiAbort: null,
         deck: null,
         meta: null,
         sourceLabel: "",
@@ -775,6 +898,19 @@
         saveConnBtn: $("saveConnBtn"),
         testWorkerBtn: $("testWorkerBtn"),
         workerCheckResult: $("workerCheckResult"),
+        aiPanel: $("aiPanel"),
+        aiModeSelect: $("aiModeSelect"),
+        aiDirectBox: $("aiDirectBox"),
+        aiBatchSelect: $("aiBatchSelect"),
+        aiKeyInput: $("aiKeyInput"),
+        aiKeyStorageSelect: $("aiKeyStorageSelect"),
+        aiModelInput: $("aiModelInput"),
+        aiModelList: $("aiModelList"),
+        aiLoadModelsBtn: $("aiLoadModelsBtn"),
+        aiSaveBtn: $("aiSaveBtn"),
+        aiClearKeyBtn: $("aiClearKeyBtn"),
+        aiConfigStatus: $("aiConfigStatus"),
+        aiAutoSolveChk: $("aiAutoSolveChk"),
         genCard: $("genCard"),
         sourcePill: $("sourcePill"),
         questionCount: $("questionCount"),
@@ -791,12 +927,16 @@
         quizCard: $("quizCard"),
         quizHeaderLabel: $("quizHeaderLabel"),
         qTypePill: $("qTypePill"),
+        qSourcePill: $("qSourcePill"),
         qLessonPill: $("qLessonPill"),
         qOrderPill: $("qOrderPill"),
         progressFill: $("progressFill"),
         liveCorrect: $("liveCorrect"),
         liveWrong: $("liveWrong"),
         liveUngraded: $("liveUngraded"),
+        aiSolveBtn: $("aiSolveBtn"),
+        aiCancelBtn: $("aiCancelBtn"),
+        aiProgressBox: $("aiProgressBox"),
         shuffleRestBtn: $("shuffleRestBtn"),
         qTitle: $("qTitle"),
         qPrompt: $("qPrompt"),
@@ -813,6 +953,8 @@
         resMcq: $("resMcq"),
         resTf: $("resTf"),
         resUngradedNote: $("resUngradedNote"),
+        resAiNote: $("resAiNote"),
+        resAiSolveBtn: $("resAiSolveBtn"),
         retryAllBtn: $("retryAllBtn"),
         retryWrongBtn: $("retryWrongBtn"),
         exportTxtBtn: $("exportTxtBtn"),
@@ -845,9 +987,28 @@
       }
 
       function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+
+      function safeRemove(key) {
+        try { localStorage.removeItem(key); } catch (_) {}
+      }
+
+      function safeSessionGet(key, fallback) {
         try {
-          localStorage.setItem(key, val);
-        } catch (_) {}
+          const val = sessionStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeSessionSet(key, val) {
+        try { sessionStorage.setItem(key, val); } catch (_) {}
+      }
+
+      function safeSessionRemove(key) {
+        try { sessionStorage.removeItem(key); } catch (_) {}
       }
 
       function shuffleArray(arr) {
@@ -888,6 +1049,15 @@
         els.statusBox.className = "notice" + (kind ? " " + kind : "");
       }
 
+      function setAiProgress(msg, kind) {
+        if (!msg) {
+          els.aiProgressBox.classList.add("hidden");
+          return;
+        }
+        els.aiProgressBox.textContent = msg;
+        els.aiProgressBox.className = "notice " + (kind || "ai");
+      }
+
       function normalizeWorkerUrl(raw) {
         const s = String(raw || "").trim().replace(/\/+$/, "");
         if (!s) return "";
@@ -909,8 +1079,44 @@
         return typeof q.answer === "boolean";
       }
 
+      function getAnswerSource(q) {
+        if (!hasAnswerKey(q)) return "none";
+        if (q.answerSource === "ai") return "ai";
+        if (q.answerSource === "theory") return "theory";
+        return "pdf";
+      }
+
+      function countUnsolved(deck) {
+        if (!Array.isArray(deck)) return 0;
+        let n = 0;
+        for (let i = 0; i < deck.length; i++) {
+          if (!hasAnswerKey(deck[i])) n++;
+        }
+        return n;
+      }
+
+      function countAiSolved(deck) {
+        if (!Array.isArray(deck)) return 0;
+        let n = 0;
+        for (let i = 0; i < deck.length; i++) {
+          if (getAnswerSource(deck[i]) === "ai") n++;
+        }
+        return n;
+      }
+
+      function saveCurrentDeck() {
+        if (!state.deck) return;
+        // Không bao giờ lưu API key vào dữ liệu đề
+        safeSet(STORAGE_KEYS.lastDeck, JSON.stringify({
+          driveUrl: state.driveUrl,
+          sourceLabel: state.sourceLabel,
+          meta: state.meta,
+          questions: state.deck
+        }));
+      }
+
       /* =========================================================
-         3. THEME & CẤU HÌNH KẾT NỐI
+         3. THEME & CẤU HÌNH KẾT NỐI / AI
          ========================================================= */
       function applyTheme(theme) {
         const t = theme === "dark" ? "dark" : "light";
@@ -921,6 +1127,32 @@
         if (fxEngine) fxEngine.refreshTheme();
       }
 
+      function syncAiModeUi() {
+        const isDirect = els.aiModeSelect.value === "direct";
+        els.aiDirectBox.classList.toggle("hidden", !isDirect);
+        els.aiLoadModelsBtn.classList.toggle("hidden", !isDirect);
+      }
+
+      function updateAiStatusText() {
+        if (state.aiMode === "worker") {
+          els.aiConfigStatus.textContent = state.workerUrl
+            ? "Sẵn sàng gọi AI qua Worker (/solve)."
+            : "Cần nhập URL Cloudflare Worker ở mục trên.";
+          return;
+        }
+        if (state.aiKey) {
+          const where = state.aiKeyStorage === "local" ? "trên máy" : "chỉ phiên này";
+          els.aiConfigStatus.textContent = "Đã đặt key (" + where + ") • Model: " + (state.aiModel || "chưa chọn");
+        } else {
+          els.aiConfigStatus.textContent = "Chưa đặt Gemini API Key.";
+        }
+      }
+
+      function canUseAi() {
+        if (state.aiMode === "worker") return Boolean(state.workerUrl);
+        return Boolean(state.aiKey && state.aiModel);
+      }
+
       function loadSettings() {
         applyTheme(safeGet(STORAGE_KEYS.theme, "light"));
         const savedWorker = safeGet(STORAGE_KEYS.workerUrl, null);
@@ -928,6 +1160,26 @@
         state.appKey = safeGet(STORAGE_KEYS.appKey, "");
         els.workerUrlInput.value = state.workerUrl;
         els.appKeyInput.value = state.appKey;
+
+        state.aiMode = safeGet(STORAGE_KEYS.aiMode, "direct") === "worker" ? "worker" : "direct";
+        const savedBatch = Number(safeGet(STORAGE_KEYS.aiBatch, "8"));
+        state.aiBatchSize = [5, 8, 10, 12].includes(savedBatch) ? savedBatch : 8;
+        state.aiModel = safeGet(STORAGE_KEYS.aiModel, DEFAULT_AI_MODEL).trim() || DEFAULT_AI_MODEL;
+        state.aiKeyStorage = safeGet(STORAGE_KEYS.aiKeyStorage, "session") === "local" ? "local" : "session";
+        state.aiKey = state.aiKeyStorage === "local"
+          ? safeGet(STORAGE_KEYS.aiKey, "")
+          : safeSessionGet(STORAGE_KEYS.aiKey, "");
+        state.aiAutoSolve = safeGet(STORAGE_KEYS.aiAuto, "0") === "1";
+
+        els.aiModeSelect.value = state.aiMode;
+        els.aiBatchSelect.value = String(state.aiBatchSize);
+        els.aiModelInput.value = state.aiModel;
+        els.aiKeyStorageSelect.value = state.aiKeyStorage;
+        els.aiKeyInput.value = state.aiKey;
+        els.aiAutoSolveChk.checked = state.aiAutoSolve;
+
+        syncAiModeUi();
+        updateAiStatusText();
       }
 
       function saveSettings() {
@@ -945,6 +1197,42 @@
         els.workerCheckResult.textContent = state.workerUrl
           ? "Đã lưu cấu hình Worker."
           : "Đã xóa URL Worker.";
+        updateAiStatusText();
+      }
+
+      function saveAiSettings() {
+        state.aiMode = els.aiModeSelect.value === "worker" ? "worker" : "direct";
+        const b = Number(els.aiBatchSelect.value);
+        state.aiBatchSize = [5, 8, 10, 12].includes(b) ? b : 8;
+        state.aiModel = els.aiModelInput.value.trim();
+        state.aiKeyStorage = els.aiKeyStorageSelect.value === "local" ? "local" : "session";
+        state.aiKey = els.aiKeyInput.value.trim();
+        state.aiAutoSolve = els.aiAutoSolveChk.checked;
+
+        safeSet(STORAGE_KEYS.aiMode, state.aiMode);
+        safeSet(STORAGE_KEYS.aiBatch, String(state.aiBatchSize));
+        safeSet(STORAGE_KEYS.aiModel, state.aiModel);
+        safeSet(STORAGE_KEYS.aiKeyStorage, state.aiKeyStorage);
+        safeSet(STORAGE_KEYS.aiAuto, state.aiAutoSolve ? "1" : "0");
+
+        // Dọn kho cũ trước khi ghi vào kho mới
+        safeRemove(STORAGE_KEYS.aiKey);
+        safeSessionRemove(STORAGE_KEYS.aiKey);
+        if (state.aiKey) {
+          if (state.aiKeyStorage === "local") safeSet(STORAGE_KEYS.aiKey, state.aiKey);
+          else safeSessionSet(STORAGE_KEYS.aiKey, state.aiKey);
+        }
+
+        syncAiModeUi();
+        updateAiStatusText();
+      }
+
+      function clearAiKey() {
+        state.aiKey = "";
+        els.aiKeyInput.value = "";
+        safeRemove(STORAGE_KEYS.aiKey);
+        safeSessionRemove(STORAGE_KEYS.aiKey);
+        updateAiStatusText();
       }
 
       function buildAuthHeaders(extra) {
@@ -961,11 +1249,12 @@
         els.togglePreviewBtn.disabled = !unlocked;
         els.questionCount.disabled = !unlocked;
         els.questionMix.disabled = !unlocked;
-        els.runProxyBtn.disabled = !unlocked;
-        els.runGhBtn.disabled = !unlocked;
-        els.localPdfInput.disabled = !unlocked;
-        els.pasteTextInput.disabled = !unlocked;
-        els.runPasteBtn.disabled = !unlocked;
+        els.aiAutoSolveChk.disabled = !unlocked || state.aiRunning;
+        els.runProxyBtn.disabled = !unlocked || state.aiRunning;
+        els.runGhBtn.disabled = !unlocked || state.aiRunning;
+        els.localPdfInput.disabled = !unlocked || state.aiRunning;
+        els.pasteTextInput.disabled = !unlocked || state.aiRunning;
+        els.runPasteBtn.disabled = !unlocked || state.aiRunning;
         els.fillSampleBtn.disabled = !unlocked;
 
         if (unlocked) {
@@ -1051,7 +1340,6 @@
         function normalizeSymbolChars(str) {
           let s = String(str || "");
           s = s.replace(/[\uF028-\uF0F2]/g, (ch) => SYMBOL_PUA_MAP[ch] || ch);
-          // Chỉ chuẩn hóa ký tự chữ/số nghiêng toán học (U+1D400..U+1D7FF), giữ nguyên H₂SO₄ / x²
           s = s.replace(/[\uD835][\uDC00-\uDFFF]/g, (pair) => {
             try { return pair.normalize("NFKC"); } catch (_) { return pair; }
           });
@@ -1187,15 +1475,11 @@
           return "";
         }
 
-        /* ---------------------------------------------------------
-           BỘ BÓC ĐỀ THI TRẮC NGHIỆM CÓ SẴN (HÓA / LÝ / TOÁN / ĐỀ TỔNG HỢP)
-           --------------------------------------------------------- */
         function splitInlineTrailingMeta(raw) {
           let text = raw || "";
           let answerLetter = "";
           let explanation = "";
 
-          // Bắt phần lời giải / hướng dẫn / đáp án bám cùng dòng sau đáp án D
           const metaRe = /(?:^|\s+)(lời\s*giải|hướng\s*dẫn(?:\s*giải)?|hdg|giải\s*chi\s*tiết|giải\s*thích|phân\s*tích|đáp\s*án(?:\s*đúng)?|đ\/a|=>\s*chọn|->\s*chọn|→\s*chọn)\s*[:.\-]?\s*(.*)$/i;
           const m = text.match(metaRe);
           if (m && m.index > 0) {
@@ -1211,7 +1495,6 @@
             }
           }
 
-          // Trường hợp cuối dòng có dạng "... Chọn B."
           const endChoose = text.match(/\s+chọn\s+([A-D])\s*[.)]?\s*$/i);
           if (endChoose && endChoose.index > 0) {
             if (!answerLetter) answerLetter = endChoose[1].toUpperCase();
@@ -1222,7 +1505,6 @@
         }
 
         function splitMultiOptions(line, expectedNextIdx) {
-          // Bắt cả "A. nội dung" lẫn "B.CO2 + H2O" (không dấu cách sau dấu chấm)
           const markerRe = /(?:^|\s|\t)(\*?)([A-D])\s*([.)])\s*(?=\S)/g;
           const hits = [];
           let m;
@@ -1232,11 +1514,10 @@
             const markerStart = m.index + (leadOffset >= 0 ? leadOffset : 0);
             const before = line.slice(0, markerStart);
 
-            // Tránh cắt nhầm trong câu kiểu "Cả A. và B. đều đúng"
             if (/(?:cả|và|hoặc|đáp án|phương án|ý|câu)\s+$/i.test(before)) continue;
 
             const letter = m[2];
-            const letterIdx = letter.charCodeAt(0) - 65; // A=0..D=3
+            const letterIdx = letter.charCodeAt(0) - 65;
             hits.push({
               start: markerStart,
               contentStart: m.index + fullMatch.length,
@@ -1247,7 +1528,6 @@
           }
 
           if (hits.length === 0) return [];
-          // Dòng bắt đầu bằng lựa chọn (hoặc có >= 2 lựa chọn tăng dần trên cùng 1 dòng)
           const firstAtStart = hits[0].start === 0;
           if (!firstAtStart) return [];
 
@@ -1260,7 +1540,6 @@
             }
           }
 
-          // Nếu chỉ có 1 nhãn và không phải chữ cái đầu dòng kỳ vọng hợp lý -> kiểm tra
           if (valid.length === 1 && expectedNextIdx === 0 && valid[0].letterIdx !== 0) {
             return [];
           }
@@ -1300,7 +1579,6 @@
             const l = lines[i];
             if (/^(trang|page)\s*\d+/i.test(l)) { i++; consumed++; continue; }
 
-            // Dạng bảng 2 hàng Word: "1 2 3 4 5" + "A C B D A"
             if (/^\d{1,4}(?:[\s\t|]+\d{1,4}){2,}$/.test(l) && i + 1 < lines.length) {
               const nextL = lines[i + 1];
               if (/^[A-D](?:[\s\t|]+[A-D]){2,}$/.test(nextL)) {
@@ -1318,7 +1596,6 @@
               }
             }
 
-            // Dạng "Câu 1: A"
             const singleQ = l.match(/^(?:c\s*â\s*u|question)\s*(\d{1,4})\s*[:.\-–]?\s*([A-D])\s*$/i);
             if (singleQ) {
               map[String(Number(singleQ[1]))] = singleQ[2].toUpperCase();
@@ -1328,7 +1605,6 @@
               continue;
             }
 
-            // Dạng "1.A 2.B 3.C" / "1-A 2-B" / "1A 2B 3C"
             const pairs = parseAnswerPairsFromLine(l);
             const nonPairWords = l
               .replace(/\d{1,4}\s*[:.\-]?\s*[A-D]/g, "")
@@ -1372,7 +1648,6 @@
           const tfPartRe = /phần\s*(?:ii|2)\b.*đúng\s*[\/\-]?\s*sai|trắc\s*nghiệm\s*đúng\s*[\/\-]?\s*sai/i;
           const mcqPartRe = /phần\s*(?:i|1|iii|3)\b.*(?:nhiều\s*lựa\s*chọn|phương\s*án)/i;
 
-          // Kiểm tra xem tài liệu dùng "Câu N:" hay "N."
           let cauHits = 0;
           for (let i = 0; i < lines.length; i++) {
             if (qStartRe.test(lines[i])) cauHits++;
@@ -1394,7 +1669,6 @@
           function finalizeCurrent() {
             if (!current) return;
             if (current.options.length >= 2) {
-              // Khử trùng chữ cái đáp án nếu lỡ lặp
               const uniq = [];
               const seenL = new Set();
               for (let k = 0; k < current.options.length; k++) {
@@ -1406,7 +1680,6 @@
               }
               current.options = uniq;
 
-              // Nếu đúng 1 đáp án có dấu '*' thì coi là đáp án gốc
               const starred = uniq.filter((o) => o.starred);
               if (!current.answerLetter && starred.length === 1) {
                 current.answerLetter = starred[0].letter;
@@ -1425,12 +1698,10 @@
             const line = lines[i];
             if (/^(trang|page)\s*\d+(\s*\/\s*\d+)?$/i.test(line)) continue;
 
-            // Bắt bảng đáp án có tiêu đề đứng riêng
             if (isAnswerTableHeader(line)) {
               const parsed = parseAnswerBlock(lines, i + 1);
               if (parsed.count >= 2) {
                 finalizeCurrent();
-                // Kiểm tra phía sau còn câu hỏi mới không -> phân bảng theo section vs cuối file
                 let hasMoreQuestions = false;
                 for (let j = i + 1 + parsed.consumed; j < Math.min(lines.length, i + 1 + parsed.consumed + 25); j++) {
                   if (qStartRe.test(lines[j])) { hasMoreQuestions = true; break; }
@@ -1445,7 +1716,6 @@
               }
             }
 
-            // Chuyển chế độ khi gặp Phần II Đúng/Sai (a) b) c) d))
             if (tfPartRe.test(line)) {
               finalizeCurrent();
               sectionMode = "tf4";
@@ -1461,7 +1731,6 @@
               continue;
             }
 
-            // Bắt tiêu đề bài / chủ đề mới
             const hd = detectHeading(line);
             if (hd && !/^(?:dạng|mức)/i.test(hd)) {
               finalizeCurrent();
@@ -1473,16 +1742,13 @@
               continue;
             }
 
-            // Nếu đang ở Phần II Đúng/Sai -> không nuốt dòng vào câu MCQ trước
             if (sectionMode === "tf4") continue;
 
-            // Gặp ranh giới tự luận / kết thúc
             if (sectionStopRe.test(line)) {
               finalizeCurrent();
               continue;
             }
 
-            // Chặn dòng bảng đáp án không tiêu đề (vd: "1.A 2.B 3.C 4.D")
             const strayPairs = parseAnswerPairsFromLine(line);
             const nonPair = line.replace(/\d{1,4}\s*[:.\-]?\s*[A-D]/g, "").replace(/[\s,;|.\-–:]/g, "");
             if (strayPairs.length >= 4 && nonPair.length <= 2) {
@@ -1493,8 +1759,7 @@
               continue;
             }
 
-            // Bắt đầu câu hỏi mới
-            let qm = line.match(qStartRe);
+            const qm = line.match(qStartRe);
             let qNum = "";
             let qRest = "";
             if (qm) {
@@ -1503,7 +1768,6 @@
             } else if (allowBareNumber) {
               const nm = line.match(numStartRe);
               if (nm) {
-                // Chỉ chấp nhận "1. ..." khi phía sau có lựa chọn A./B. gần đó
                 let looksLikeMcq = false;
                 for (let j = i + 1; j < Math.min(lines.length, i + 6); j++) {
                   if (/^A\s*[.)]\s*\S/.test(lines[j])) { looksLikeMcq = true; break; }
@@ -1524,7 +1788,6 @@
               }
               lastNum = nVal;
 
-              // Nếu ngay trên dòng Câu N: đã kèm A. ... B. ...
               const inlineOpts = [];
               let promptText = qRest;
               const firstAMatch = qRest.match(/\s+(A\s*[.)]\s*\S.*)$/);
@@ -1564,7 +1827,6 @@
 
             if (!current) continue;
 
-            // Nhận diện dòng Đáp án đúng / Chọn X
             const am = line.match(inlineAnswerRe) || line.match(arrowChooseRe);
             if (am) {
               current.answerLetter = am[1].toUpperCase();
@@ -1572,7 +1834,6 @@
               continue;
             }
 
-            // Nhận diện Lời giải / Hướng dẫn -> tách riêng khỏi đáp án D
             if (explanationStartRe.test(line)) {
               inExplanation = true;
               current.explanation += (current.explanation ? "\n" : "") + line;
@@ -1586,13 +1847,11 @@
               continue;
             }
 
-            // Nhận diện lựa chọn a) b) c) d) Đúng/Sai lẫn trong câu hỏi -> không nối vào option
             if (/^[a-d]\)\s+\S/.test(line) && current.options.length === 0) {
               finalizeCurrent();
               continue;
             }
 
-            // Nhận diện các đáp án A/B/C/D (kể cả không có khoảng trắng sau dấu chấm)
             const splitOpts = splitMultiOptions(line, current.options.length);
             if (splitOpts.length > 0) {
               for (let k = 0; k < splitOpts.length; k++) {
@@ -1614,7 +1873,6 @@
             }
 
             if (lastOptIdx >= 0) {
-              // Chỉ nối dòng gãy ngắn cho đáp án hiện tại (giới hạn chặt tránh nuốt phần sau)
               const curOpt = current.options[lastOptIdx];
               const isShortCont = line.length <= 160 && optContLines < 3 && curOpt.text.length < 260;
               const looksLikeNextBlock = /^(?:bài|chương|chủ đề|đáp\s*án|lời\s*giải|hướng\s*dẫn)\b/i.test(line);
@@ -1633,14 +1891,12 @@
                 inExplanation = true;
               }
             } else {
-              // Dòng tiếp theo của phần câu hỏi (giữ xuống dòng để công thức/phương trình rõ ràng)
               current.prompt = (current.prompt ? current.prompt + "\n" : "") + line;
             }
           }
 
           finalizeCurrent();
 
-          // Áp dụng bảng đáp án theo section trước
           for (let i = 0; i < blocks.length; i++) {
             const b = blocks[i];
             const secMap = sectionAnswerMaps[b.section];
@@ -1649,7 +1905,6 @@
             }
           }
 
-          // Chỉ áp bảng đáp án cuối file nếu không trùng số câu lung tung
           if (endAnswerTables.length > 0 && blocks.length > 0) {
             const globalMap = {};
             for (let t = 0; t < endAnswerTables.length; t++) {
@@ -1669,7 +1924,6 @@
                 }
               }
             } else if (endAnswerTables.length === 1) {
-              // Nếu số câu reset theo nhiều bài, chỉ khớp nếu số lượng bài cuối khớp
               const lastSec = blocks[blocks.length - 1].section;
               for (let i = 0; i < blocks.length; i++) {
                 if (blocks[i].section === lastSec && !blocks[i].answerLetter && globalMap[blocks[i].num]) {
@@ -1682,9 +1936,6 @@
           return blocks;
         }
 
-        /* ---------------------------------------------------------
-           BỘ TÁCH LÝ THUYẾT (PDF BÀI GIẢNG / TÀI LIỆU ĐỌC)
-           --------------------------------------------------------- */
         function splitSentences(rawText) {
           const rawLines = String(rawText || "").replace(/\r\n?/g, "\n").split("\n");
           const structured = [];
@@ -1798,10 +2049,8 @@
           const targetCount = Math.max(5, Math.min(60, Number(payload.count) || 20));
           const mix = payload.mix || "both";
 
-          // 1. Ưu tiên nhận diện PDF đề thi trắc nghiệm có sẵn (>= 3 câu có đáp án A/B/C/D)
           const quizBlocks = parseExistingQuizPdf(text);
           if (quizBlocks.length >= 3) {
-            // Ưu tiên câu có đáp án gốc nếu đề lẫn cả câu có và chưa có đáp án
             const withKey = shuffle(quizBlocks.filter((b) => {
               return b.answerLetter && b.options.some((o) => o.letter === b.answerLetter);
             }));
@@ -1839,6 +2088,7 @@
                 prompt: b.prompt,
                 options: opts,
                 hasKey: hasKey,
+                answerSource: hasKey ? "pdf" : "none",
                 keepOrder: keepOrder,
                 origLetter: hasKey ? b.answerLetter : "",
                 explanation: b.explanation || ""
@@ -1851,7 +2101,7 @@
               warnings.push("PDF là đề trắc nghiệm nhiều lựa chọn gốc nên giữ nguyên dạng A/B/C/D.");
             }
             if (keyedCount < questions.length) {
-              warnings.push((questions.length - keyedCount) + "/" + questions.length + " câu chưa có bảng đáp án trong PDF (chế độ tự ôn, không chấm sai oan).");
+              warnings.push((questions.length - keyedCount) + "/" + questions.length + " câu chưa có bảng đáp án trong PDF (Tự ôn hoặc bấm AI giải).");
             }
 
             return {
@@ -1876,7 +2126,6 @@
             };
           }
 
-          // 2. Tài liệu lý thuyết -> sinh câu hỏi MCQ & Đúng/Sai
           const extracted = extractFacts(text);
           const facts = shuffle(extracted.facts);
 
@@ -1889,8 +2138,8 @@
           const defFacts = facts.filter((f) => f.isDef);
           const allDefsPool = defFacts.length >= 3 ? defFacts : facts;
 
-          let targetMcq = mix === "mcq" ? targetCount : (mix === "tf" ? 0 : Math.round(targetCount * 0.6));
-          let targetTf = mix === "tf" ? targetCount : (mix === "mcq" ? 0 : targetCount - targetMcq);
+          const targetMcq = mix === "mcq" ? targetCount : (mix === "tf" ? 0 : Math.round(targetCount * 0.6));
+          const targetTf = mix === "tf" ? targetCount : (mix === "mcq" ? 0 : targetCount - targetMcq);
 
           const questions = [];
           const usedKeys = new Set();
@@ -1936,6 +2185,7 @@
                     : "Nội dung nào phù hợp với kiến thức trong bài \"" + fact.lesson + "\"?"),
               options: opts,
               hasKey: true,
+              answerSource: "theory",
               keepOrder: false,
               explanation: fact.full
             };
@@ -1965,6 +2215,7 @@
                     prompt: other.subject + " " + verb + " " + fact.def + ".",
                     answer: false,
                     hasKey: true,
+                    answerSource: "theory",
                     explanation: "Sai — nội dung trên đúng ra thuộc về \"" + fact.subject + "\": " + fact.full
                   };
                 }
@@ -1980,6 +2231,7 @@
                   prompt: negated.endsWith(".") ? negated : negated + ".",
                   answer: false,
                   hasKey: true,
+                  answerSource: "theory",
                   explanation: "Sai — nhận định đúng là: " + fact.full
                 };
               }
@@ -1994,6 +2246,7 @@
               prompt: fact.full.endsWith(".") ? fact.full : fact.full + ".",
               answer: true,
               hasKey: true,
+              answerSource: "theory",
               explanation: "Đúng theo nội dung bài học: " + fact.full
             };
           }
@@ -2167,7 +2420,6 @@
         }
         if (cleaned.length === 0) return [];
 
-        // Sắp thô từ trên xuống dưới để gom cụm dòng Y (không bị trượt baseline)
         cleaned.sort((a, b) => (b.y - a.y) || (a.x - b.x));
 
         const clusters = [];
@@ -2187,7 +2439,6 @@
             clusters.push(target);
           } else {
             target.items.push(it);
-            // Giữ baseH/baseY theo chữ kích thước lớn nhất để chỉ số nhỏ không kéo lệch dòng
             if (it.str.trim() && it.h > target.baseH * 1.12) {
               target.baseH = it.h;
               target.baseY = it.y;
@@ -2195,7 +2446,6 @@
           }
         }
 
-        // Sắp dòng từ trên xuống dưới, chữ trong dòng từ trái qua phải
         clusters.sort((a, b) => b.baseY - a.baseY);
 
         const lines = [];
@@ -2203,7 +2453,6 @@
           const cl = clusters[c];
           const row = cl.items.sort((a, b) => a.x - b.x);
 
-          // Trung vị chiều cao chữ của dòng giúp tránh biến số bình thường thành chỉ số
           const heights = row.filter((r) => r.str.trim()).map((r) => r.h).sort((a, b) => a - b);
           const medH = heights.length > 0 ? heights[Math.floor(heights.length / 2)] : cl.baseH;
           const baseY = cl.baseY;
@@ -2279,7 +2528,6 @@
         const pdfDoc = await loadingTask.promise;
         const totalPages = pdfDoc.numPages;
 
-        // Nếu >100 trang: đọc 85 trang đầu + 15 trang cuối để giữ lại bảng đáp án
         const pageNums = [];
         if (totalPages <= 100) {
           for (let p = 1; p <= totalPages; p++) pageNums.push(p);
@@ -2356,7 +2604,379 @@
       }
 
       /* =========================================================
-         7. CHẾ ĐỘ 1 (WORKER PROXY) & CHẾ ĐỘ 2 (GITHUB ACTIONS)
+         7. MODULE AI TỰ GIẢI (GEMINI API / WORKER /SOLVE)
+         ========================================================= */
+      function sleepWithAbort(ms, signal) {
+        return new Promise((resolve, reject) => {
+          if (signal && signal.aborted) {
+            reject(new DOMException("Aborted", "AbortError"));
+            return;
+          }
+          const t = setTimeout(() => {
+            if (signal) signal.removeEventListener("abort", onAbort);
+            resolve();
+          }, ms);
+          function onAbort() {
+            clearTimeout(t);
+            reject(new DOMException("Aborted", "AbortError"));
+          }
+          if (signal) signal.addEventListener("abort", onAbort, { once: true });
+        });
+      }
+
+      function extractJsonFromAiText(rawText) {
+        let s = String(rawText || "").trim();
+        s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+        try {
+          return JSON.parse(s);
+        } catch (_) {}
+
+        const objStart = s.indexOf("{");
+        const objEnd = s.lastIndexOf("}");
+        if (objStart !== -1 && objEnd > objStart) {
+          try {
+            return JSON.parse(s.slice(objStart, objEnd + 1));
+          } catch (_) {}
+        }
+
+        const arrStart = s.indexOf("[");
+        const arrEnd = s.lastIndexOf("]");
+        if (arrStart !== -1 && arrEnd > arrStart) {
+          try {
+            return JSON.parse(s.slice(arrStart, arrEnd + 1));
+          } catch (_) {}
+        }
+        throw new Error("Phản hồi từ AI không phải JSON hợp lệ.");
+      }
+
+      function extractTextFromGeminiPayload(data) {
+        const cand = data && Array.isArray(data.candidates) ? data.candidates[0] : null;
+        if (!cand) {
+          const reason = data && data.promptFeedback && data.promptFeedback.blockReason;
+          throw new Error(reason ? "AI từ chối phản hồi (" + reason + ")." : "Gemini không trả về kết quả.");
+        }
+        const parts = cand.content && Array.isArray(cand.content.parts) ? cand.content.parts : [];
+        // Lọc bỏ phần thought nếu model hỗ trợ chế độ suy luận
+        const answerText = parts
+          .filter((p) => !p.thought && typeof p.text === "string")
+          .map((p) => p.text)
+          .join("\n")
+          .trim();
+        if (!answerText) {
+          throw new Error("Phản hồi AI rỗng (finishReason: " + (cand.finishReason || "unknown") + ").");
+        }
+        if (cand.finishReason === "MAX_TOKENS") {
+          throw new Error("Phản hồi AI bị cắt do quá dài. Hãy giảm 'Số câu gửi mỗi lượt' xuống 5 câu.");
+        }
+        return answerText;
+      }
+
+      function buildAiBatchPrompt(batch) {
+        const payload = batch.map((q) => {
+          if (q.type === "mcq") {
+            return {
+              id: q.id,
+              type: "mcq",
+              question: q.prompt,
+              options: (q.options || []).map((o, i) => (LETTERS[i] || String(i + 1)) + ". " + o.text)
+            };
+          }
+          return {
+            id: q.id,
+            type: "tf",
+            question: q.prompt
+          };
+        });
+
+        const systemInstruction =
+          "Bạn là giáo viên chuyên giải đề Toán, Lý, Hóa và các môn phổ thông Việt Nam. " +
+          "Nhiệm vụ: tự giải từng câu hỏi được cung cấp và trả về DUY NHẤT JSON hợp lệ, không kèm văn bản ngoài JSON. " +
+          "Với câu type='mcq', field 'answer' phải là đúng MỘT chữ cái in hoa (A, B, C, D hoặc E) khớp chính xác với danh sách options đã gửi. " +
+          "Với câu type='tf', field 'answer' phải là 'Đ' (Đúng) hoặc 'S' (Sai). " +
+          "Field 'confidence' chỉ nhận 'high', 'medium' hoặc 'low'. " +
+          "Field 'explanation' viết lời giải ngắn gọn, chính xác (tối đa 3 câu, có công thức ngắn nếu là Toán/Lý/Hóa).";
+
+        const prompt =
+          "Hãy giải chính xác từng câu sau và trả JSON theo cấu trúc:\n" +
+          "{\"results\":[{\"id\":\"q_1\",\"answer\":\"C\",\"confidence\":\"high\",\"explanation\":\"...\"}]}\n\n" +
+          "Dữ liệu câu hỏi:\n" + JSON.stringify(payload);
+
+        return { systemInstruction, prompt, payload };
+      }
+
+      async function callAiBatch(batch, signal) {
+        const built = buildAiBatchPrompt(batch);
+        const modelId = state.aiModel.trim();
+
+        const doFetch = async () => {
+          if (state.aiMode === "worker") {
+            const res = await fetch(state.workerUrl + "/solve", {
+              method: "POST",
+              signal: signal,
+              headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+              body: JSON.stringify({
+                model: modelId,
+                systemInstruction: built.systemInstruction,
+                prompt: built.prompt,
+                questions: built.payload
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              const err = new Error(data.error || "Worker /solve báo lỗi (" + res.status + ").");
+              err.status = res.status;
+              throw err;
+            }
+            if (Array.isArray(data.results)) return { results: data.results };
+            if (Array.isArray(data)) return { results: data };
+            if (data.candidates) return extractJsonFromAiText(extractTextFromGeminiPayload(data));
+            if (typeof data.text === "string") return extractJsonFromAiText(data.text);
+            throw new Error("Worker /solve trả về định dạng chưa hợp lệ.");
+          }
+
+          const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelId) + ":generateContent";
+          const body = {
+            systemInstruction: { parts: [{ text: built.systemInstruction }] },
+            contents: [{ role: "user", parts: [{ text: built.prompt }] }],
+            generationConfig: {
+              temperature: 0.1,
+              maxOutputTokens: 8192,
+              responseMimeType: "application/json"
+            }
+          };
+          const res = await fetch(url, {
+            method: "POST",
+            signal: signal,
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": state.aiKey
+            },
+            body: JSON.stringify(body)
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const apiMsg = data && data.error && data.error.message ? data.error.message : "";
+            let friendly = "Lỗi Gemini API (" + res.status + ")";
+            if (res.status === 400 && apiMsg) friendly += ": " + apiMsg;
+            else if (res.status === 401 || res.status === 403) friendly = "API Key không hợp lệ hoặc không có quyền truy cập (" + res.status + ").";
+            else if (res.status === 404) friendly = "Model '" + modelId + "' không tồn tại hoặc không hỗ trợ generateContent. Hãy bấm 'Tải model khả dụng'.";
+            else if (res.status === 429) friendly = "Vượt hạn mức Gemini API (429 RPM/TPM/RPD). Các câu đã giải trước đó đã được giữ lại — đợi khoảng 1 phút rồi thử giải tiếp.";
+            else if (apiMsg) friendly += ": " + apiMsg;
+
+            const err = new Error(friendly);
+            err.status = res.status;
+            err.retryAfter = Number(res.headers.get("Retry-After")) || 0;
+            throw err;
+          }
+          return extractJsonFromAiText(extractTextFromGeminiPayload(data));
+        };
+
+        try {
+          return await doFetch();
+        } catch (err) {
+          if (err && err.name === "AbortError") throw err;
+          if (err && (err.status === 429 || err.status === 503)) {
+            const waitMs = Math.min(12000, Math.max(4000, (err.retryAfter || 0) * 1000));
+            setAiProgress("API đang bận (" + err.status + "), đợi " + Math.round(waitMs / 1000) + "s rồi thử lại lô hiện tại...", "warn");
+            await sleepWithAbort(waitMs, signal);
+            return await doFetch();
+          }
+          throw err;
+        }
+      }
+
+      function applyAiItemToQuestion(q, item, modelUsed) {
+        if (!q || !item || hasAnswerKey(q)) return false;
+        const confRaw = String(item.confidence || "").toLowerCase();
+        const conf = ["high", "medium", "low"].includes(confRaw) ? confRaw : "medium";
+        const expText = String(item.explanation || "").trim().slice(0, 650);
+
+        if (q.type === "mcq") {
+          const ansRaw = String(item.answer != null ? item.answer : (item.correct != null ? item.correct : "")).trim().toUpperCase();
+          const m = ansRaw.match(/^([A-E])(?:[\s.)]|$)/);
+          if (!m) return false;
+          const idx = LETTERS.indexOf(m[1]);
+          if (idx < 0 || idx >= (q.options || []).length) return false;
+
+          q.options.forEach((o, i) => { o.isCorrect = (i === idx); });
+          q.hasKey = true;
+          q.answerSource = "ai";
+          q.origLetter = "";
+          q.aiModel = modelUsed;
+          q.aiConfidence = conf;
+          if (expText) {
+            q.explanation = q.explanation ? q.explanation + "\n" + expText : expText;
+          }
+          return true;
+        }
+
+        const rawTf = item.answer;
+        let boolVal = null;
+        if (typeof rawTf === "boolean") boolVal = rawTf;
+        else {
+          const norm = String(rawTf || "").trim().toLowerCase();
+          if (["đ", "đúng", "d", "dung", "true", "t"].includes(norm)) boolVal = true;
+          else if (["s", "sai", "false", "f"].includes(norm)) boolVal = false;
+        }
+        if (boolVal === null) return false;
+
+        q.answer = boolVal;
+        q.hasKey = true;
+        q.answerSource = "ai";
+        q.aiModel = modelUsed;
+        q.aiConfidence = conf;
+        if (expText) {
+          q.explanation = q.explanation ? q.explanation + "\n" + expText : expText;
+        }
+        return true;
+      }
+
+      async function loadAvailableModels() {
+        saveAiSettings();
+        if (!state.aiKey) {
+          els.aiConfigStatus.textContent = "Hãy nhập Gemini API Key trước khi tải model.";
+          return;
+        }
+        els.aiLoadModelsBtn.disabled = true;
+        els.aiConfigStatus.textContent = "Đang tải danh sách model từ Google...";
+        try {
+          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+            headers: { "x-goog-api-key": state.aiKey }
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error((data && data.error && data.error.message) || ("Lỗi " + res.status));
+          }
+          const models = (data.models || [])
+            .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+            .map((m) => String(m.name || "").replace(/^models\//, ""))
+            .filter(Boolean);
+
+          if (models.length === 0) {
+            throw new Error("Không tìm thấy model hỗ trợ generateContent.");
+          }
+
+          models.sort((a, b) => {
+            const af = /flash/i.test(a) ? 0 : 1;
+            const bf = /flash/i.test(b) ? 0 : 1;
+            if (af !== bf) return af - bf;
+            return b.localeCompare(a);
+          });
+
+          els.aiModelList.innerHTML = models.map((id) => "<option value='" + escapeHtml(id) + "'></option>").join("");
+          if (!els.aiModelInput.value.trim() || !models.includes(els.aiModelInput.value.trim())) {
+            els.aiModelInput.value = models[0];
+            state.aiModel = models[0];
+            safeSet(STORAGE_KEYS.aiModel, state.aiModel);
+          }
+          els.aiConfigStatus.textContent = "Tìm thấy " + models.length + " model khả dụng. Đang chọn: " + state.aiModel;
+        } catch (err) {
+          els.aiConfigStatus.textContent = "Không tải được danh sách model: " + (err && err.message ? err.message : "lỗi mạng");
+        } finally {
+          els.aiLoadModelsBtn.disabled = false;
+        }
+      }
+
+      async function solveMissingWithAi(opts) {
+        if (!state.deck || state.aiRunning) return;
+        const missing = state.deck.filter((q) => !hasAnswerKey(q));
+        if (missing.length === 0) {
+          setAiProgress("Tất cả câu hỏi trong bộ đề đều đã có đáp án.", "ok");
+          return;
+        }
+
+        saveAiSettings();
+        if (!canUseAi()) {
+          els.aiPanel.open = true;
+          els.aiPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+          const needMsg = state.aiMode === "worker"
+            ? "Hãy nhập URL Cloudflare Worker có hỗ trợ POST /solve."
+            : "Hãy nhập Gemini API Key và Model ID ở mục 'Cấu hình AI tự giải'.";
+          setAiProgress(needMsg, "warn");
+          return;
+        }
+
+        const batchSize = state.aiBatchSize;
+        const totalMissing = missing.length;
+        let solvedTotal = 0;
+
+        state.aiRunning = true;
+        state.aiAbort = new AbortController();
+        setBusy(true);
+        els.aiCancelBtn.classList.remove("hidden");
+        els.aiSolveBtn.disabled = true;
+        els.resAiSolveBtn.disabled = true;
+
+        try {
+          for (let start = 0; start < totalMissing; start += batchSize) {
+            const batch = missing.slice(start, start + batchSize);
+            const batchNum = Math.floor(start / batchSize) + 1;
+            const totalBatches = Math.ceil(totalMissing / batchSize);
+            setAiProgress("AI đang giải lô " + batchNum + "/" + totalBatches + " (" + solvedTotal + "/" + totalMissing + " câu xong)...", "ai");
+
+            const parsed = await callAiBatch(batch, state.aiAbort.signal);
+            const arr = Array.isArray(parsed)
+              ? parsed
+              : (Array.isArray(parsed.results) ? parsed.results : (Array.isArray(parsed.answers) ? parsed.answers : []));
+
+            const byId = {};
+            for (let k = 0; k < arr.length; k++) {
+              if (arr[k] && arr[k].id) byId[String(arr[k].id)] = arr[k];
+            }
+
+            let batchSolved = 0;
+            for (let k = 0; k < batch.length; k++) {
+              const q = batch[k];
+              const hit = byId[q.id];
+              if (hit && applyAiItemToQuestion(q, hit, state.aiMode === "worker" ? (state.aiModel || "Worker AI") : state.aiModel)) {
+                batchSolved++;
+              }
+            }
+            solvedTotal += batchSolved;
+
+            if (state.meta) {
+              state.meta.keyedCount = state.deck.filter((q) => hasAnswerKey(q)).length;
+              state.meta.aiSolvedCount = countAiSolved(state.deck);
+            }
+            saveCurrentDeck();
+            renderMeta();
+            if (!els.quizCard.classList.contains("hidden")) renderQuestion();
+            if (opts && opts.rerenderResults && !els.resultCard.classList.contains("hidden")) showResults();
+
+            if (start + batchSize < totalMissing) {
+              await sleepWithAbort(1200, state.aiAbort.signal);
+            }
+          }
+
+          const remain = countUnsolved(state.deck);
+          if (remain === 0) {
+            setAiProgress("AI đã giải xong " + solvedTotal + " câu và tự chấm lại bài làm. Lưu ý đối chiếu nếu có câu tính toán khó.", "ok");
+          } else {
+            setAiProgress("AI đã giải " + solvedTotal + "/" + totalMissing + " câu (còn " + remain + " câu chưa rõ định dạng hoặc bị bỏ qua).", "warn");
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            setAiProgress("Đã dừng AI. Giữ lại " + solvedTotal + " câu đã giải xong.", "warn");
+          } else {
+            setAiProgress((err && err.message ? err.message : "Lỗi gọi AI.") + (solvedTotal > 0 ? " (Đã lưu " + solvedTotal + " câu giải xong trước đó.)" : ""), "bad");
+          }
+        } finally {
+          state.aiRunning = false;
+          state.aiAbort = null;
+          els.aiCancelBtn.classList.add("hidden");
+          els.aiSolveBtn.disabled = false;
+          els.resAiSolveBtn.disabled = false;
+          setBusy(false);
+          updateAiButtons();
+          if (opts && opts.rerenderResults && !els.resultCard.classList.contains("hidden")) {
+            showResults();
+          }
+        }
+      }
+
+      /* =========================================================
+         8. CHẾ ĐỘ 1 (WORKER PROXY) & CHẾ ĐỘ 2 (GITHUB ACTIONS)
          ========================================================= */
       async function runProxyMode() {
         if (!verifyDriveInput()) return;
@@ -2417,6 +3037,9 @@
         if (filtered.length === 0) filtered = questions.slice();
         return shuffleArray(filtered).map((q, idx) => {
           const copy = Object.assign({}, q, { id: "q_" + (idx + 1) });
+          if (copy.answerSource == null) {
+            copy.answerSource = hasAnswerKey(copy) ? "pdf" : "none";
+          }
           if (copy.type === "mcq" && Array.isArray(copy.options)) {
             const optsCopy = copy.options.map((o) => Object.assign({}, o));
             copy.options = copy.keepOrder ? optsCopy : shuffleArray(optsCopy);
@@ -2588,11 +3211,25 @@
         els.runGhBtn.disabled = busy || !unlocked;
         els.runPasteBtn.disabled = busy || !unlocked;
         els.localPdfInput.disabled = busy || !unlocked;
+        els.aiAutoSolveChk.disabled = busy || !unlocked;
       }
 
       /* =========================================================
-         8. HIỂN THỊ CÂU HỎI, CHẤM ĐIỂM & XUẤT FILE
+         9. HIỂN THỊ CÂU HỎI, CHẤM ĐIỂM & XUẤT FILE
          ========================================================= */
+      function updateAiButtons() {
+        const unsolved = countUnsolved(state.deck);
+        if (unsolved > 0) {
+          els.aiSolveBtn.textContent = "AI giải câu thiếu Đ/A (" + unsolved + ")";
+          els.aiSolveBtn.classList.remove("hidden");
+          els.resAiSolveBtn.textContent = "AI giải & chấm " + unsolved + " câu Tự ôn";
+          els.resAiSolveBtn.classList.remove("hidden");
+        } else {
+          els.aiSolveBtn.classList.add("hidden");
+          els.resAiSolveBtn.classList.add("hidden");
+        }
+      }
+
       function applyDeck(result, label) {
         state.deck = result.questions;
         state.meta = result.meta || {};
@@ -2601,22 +3238,30 @@
         state.answers = {};
         state.locked = {};
 
-        safeSet(STORAGE_KEYS.lastDeck, JSON.stringify({
-          driveUrl: state.driveUrl,
-          sourceLabel: state.sourceLabel,
-          meta: state.meta,
-          questions: state.deck
-        }));
-
+        saveCurrentDeck();
+        setAiProgress("", "");
         renderMeta();
         els.resultCard.classList.add("hidden");
         els.quizCard.classList.remove("hidden");
         renderQuestion();
         els.quizCard.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        const unsolved = countUnsolved(state.deck);
+        if (unsolved > 0 && state.aiAutoSolve) {
+          if (canUseAi()) {
+            setTimeout(() => solveMissingWithAi({ rerenderResults: false }), 120);
+          } else {
+            setAiProgress("Đã bật tự động AI giải nhưng bạn chưa đặt key / model trong mục 'Cấu hình AI tự giải'.", "warn");
+          }
+        }
       }
 
       function renderMeta() {
         const m = state.meta || {};
+        const aiCount = countAiSolved(state.deck);
+        const totalQ = Array.isArray(state.deck) ? state.deck.length : (m.mcqCount || 0) + (m.tfCount || 0);
+        const keyedTotal = Array.isArray(state.deck) ? state.deck.filter((q) => hasAnswerKey(q)).length : (m.keyedCount || 0);
+
         const pills = [
           "<span class='pill accent'>" + escapeHtml(state.sourceLabel) + "</span>",
           "<span class='pill'>" + (m.lessonsFound || 1) + " phần/bài</span>",
@@ -2624,7 +3269,7 @@
         ];
         if (m.tfCount > 0) pills.push("<span class='pill'>Đ/S: " + m.tfCount + "</span>");
         if (m.mode === "parsed-quiz") {
-          pills.push("<span class='pill ok'>Có Đ/A: " + (m.keyedCount || 0) + "/" + ((m.mcqCount || 0) + (m.tfCount || 0)) + "</span>");
+          pills.push("<span class='pill ok'>Có Đ/A: " + keyedTotal + "/" + totalQ + "</span>");
           if (m.totalDetected) pills.push("<span class='pill'>Tìm thấy: " + m.totalDetected + " câu</span>");
           if (m.keepOrderCount) pills.push("<span class='pill'>Giữ thứ tự: " + m.keepOrderCount + "</span>");
         } else {
@@ -2632,9 +3277,11 @@
           if (m.filteredCount) pills.push("<span class='pill'>Lọc nhiễu: " + m.filteredCount + "</span>");
           if (m.dedupCount) pills.push("<span class='pill'>Khử trùng: " + m.dedupCount + "</span>");
         }
+        if (aiCount > 0) pills.push("<span class='pill ai'>AI giải: " + aiCount + " câu</span>");
         if (m.warning) pills.push("<span class='pill warn'>" + escapeHtml(m.warning) + "</span>");
         els.deckMetaBox.innerHTML = pills.join("");
         els.deckMetaBox.classList.remove("hidden");
+        updateAiButtons();
       }
 
       function isQuestionCorrect(q, ans) {
@@ -2654,6 +3301,12 @@
           return { letter: LETTERS[idx] || "?", text: q.options[idx].text };
         }
         return { letter: q.answer ? "Đ" : "S", text: q.answer ? "Đúng" : "Sai" };
+      }
+
+      function confText(conf) {
+        if (conf === "high") return "Cao";
+        if (conf === "low") return "Thấp";
+        return "TB";
       }
 
       function updateLiveScore() {
@@ -2679,9 +3332,23 @@
         const isLocked = Boolean(state.locked[q.id]);
         const userAns = state.answers[q.id];
         const keyed = hasAnswerKey(q);
+        const src = getAnswerSource(q);
 
         els.quizHeaderLabel.textContent = "Câu " + (state.currentIndex + 1) + " / " + total;
         els.qTypePill.textContent = q.type === "mcq" ? "Nhiều lựa chọn" : "Đúng / Sai";
+        if (src === "none") {
+          els.qSourcePill.textContent = "Tự ôn";
+          els.qSourcePill.className = "pill warn";
+        } else if (src === "ai") {
+          els.qSourcePill.textContent = "AI giải • " + confText(q.aiConfidence);
+          els.qSourcePill.className = "pill ai";
+        } else if (src === "theory") {
+          els.qSourcePill.textContent = "Lý thuyết";
+          els.qSourcePill.className = "pill";
+        } else {
+          els.qSourcePill.textContent = "Đ/A gốc PDF";
+          els.qSourcePill.className = "pill ok";
+        }
         els.qLessonPill.textContent = q.lesson || "Nội dung chính";
         els.qOrderPill.classList.toggle("hidden", !q.keepOrder);
         els.progressFill.style.width = (((state.currentIndex + 1) / total) * 100).toFixed(1) + "%";
@@ -2735,7 +3402,7 @@
           if (!keyed) {
             els.feedbackBox.className = "notice warn";
             els.feedbackBox.textContent =
-              "Tự ôn — PDF không kèm bảng đáp án cho câu này nên không tính đúng/sai." +
+              "Tự ôn — PDF không kèm bảng đáp án cho câu này. Bạn có thể bấm 'AI giải câu thiếu Đ/A' ở trên để tự động giải và chấm." +
               (q.explanation ? "\n" + q.explanation : "");
           } else {
             const ok = isQuestionCorrect(q, userAns);
@@ -2744,11 +3411,15 @@
               ? "Đáp án đúng hiện tại: " + cur.letter + (q.type === "mcq" ? " — " + cur.text : "") +
                 (q.origLetter && q.origLetter !== cur.letter ? " (thứ tự đề gốc: " + q.origLetter + ")" : "")
               : "";
+            const aiTag = src === "ai"
+              ? "\n[Đáp án do AI tự giải" + (q.aiModel ? " (" + q.aiModel + ")" : "") + " • Độ tin cậy: " + confText(q.aiConfidence) + " — hãy kiểm tra lại nếu là bài tính toán khó]"
+              : "";
             els.feedbackBox.className = "notice " + (ok ? "ok" : "bad");
             els.feedbackBox.textContent =
               (ok ? "Chính xác! " : "Chưa đúng. ") +
               ansLine +
-              (q.explanation ? "\n" + q.explanation : "");
+              (q.explanation ? "\n" + q.explanation : "") +
+              aiTag;
           }
         } else {
           els.feedbackBox.classList.add("hidden");
@@ -2756,6 +3427,7 @@
 
         els.prevBtn.disabled = state.currentIndex === 0;
         els.nextBtn.textContent = state.currentIndex === total - 1 ? "Xem kết quả →" : "Câu tiếp →";
+        updateAiButtons();
         updateLiveScore();
       }
 
@@ -2776,11 +3448,14 @@
 
       function showResults() {
         if (!state.deck || state.deck.length === 0) return;
-        let mcqT = 0, mcqOk = 0, tfT = 0, tfOk = 0, ungraded = 0;
+        let mcqT = 0, mcqOk = 0, tfT = 0, tfOk = 0, ungraded = 0, aiSolved = 0;
         const reviewHtml = [];
 
         state.deck.forEach((q, idx) => {
           const keyed = hasAnswerKey(q);
+          const src = getAnswerSource(q);
+          if (src === "ai") aiSolved++;
+
           if (!keyed) {
             ungraded++;
             reviewHtml.push(
@@ -2801,13 +3476,17 @@
           const correctTxt = cur
             ? (q.type === "mcq" ? cur.letter + ". " + cur.text : cur.text)
             : "";
+          const badge = src === "ai"
+            ? " <span class='pill ai'>AI giải • " + escapeHtml(confText(q.aiConfidence)) + "</span>"
+            : "";
 
           reviewHtml.push(
             "<div class='review-item " + (ok ? "ok" : "bad") + "'>" +
             "<div><strong>Câu " + (idx + 1) + "</strong> (" + (q.type === "mcq" ? "Nhiều lựa chọn" : "Đúng/Sai") + ") — " +
-            (ok ? "<span style='color:var(--ok);font-weight:700;'>Đúng</span>" : "<span style='color:var(--bad);font-weight:700;'>Sai</span>") + "</div>" +
+            (ok ? "<span style='color:var(--ok);font-weight:700;'>Đúng</span>" : "<span style='color:var(--bad);font-weight:700;'>Sai</span>") + badge + "</div>" +
             "<div style='margin:3px 0;white-space:pre-line;'>" + escapeHtml(q.prompt) + "</div>" +
             "<div class='muted'>Đáp án đúng: <strong>" + escapeHtml(correctTxt) + "</strong></div>" +
+            (q.explanation ? "<div class='muted' style='margin-top:2px;white-space:pre-line;'>" + escapeHtml(q.explanation) + "</div>" : "") +
             "</div>"
           );
         });
@@ -2826,9 +3505,17 @@
           els.resUngradedNote.classList.add("hidden");
         }
 
-        els.resultSourcePill.textContent = state.sourceLabel;
+        if (aiSolved > 0) {
+          els.resAiNote.textContent = "Trong điểm số trên có " + aiSolved + " câu sử dụng đáp án do AI tự giải — nên đối chiếu lại các bài tính toán khó.";
+          els.resAiNote.classList.remove("hidden");
+        } else {
+          els.resAiNote.classList.add("hidden");
+        }
+
+        els.resultSourcePill.textContent = state.sourceLabel + (aiSolved > 0 ? " + AI" : "");
         els.reviewList.innerHTML = reviewHtml.join("");
         els.retryWrongBtn.disabled = gradedTotal === 0 || gradedOk === gradedTotal;
+        updateAiButtons();
 
         els.quizCard.classList.add("hidden");
         els.resultCard.classList.remove("hidden");
@@ -2874,6 +3561,8 @@
         if (!state.deck) return;
         const lines = ["STUDYDECK PDF — ĐỀ ÔN TẬP (" + state.sourceLabel + ")", ""];
         state.deck.forEach((q, idx) => {
+          const src = getAnswerSource(q);
+          const aiTag = src === "ai" ? " [AI giải]" : "";
           lines.push("Câu " + (idx + 1) + " [" + (q.type === "mcq" ? "Nhiều lựa chọn" : "Đúng/Sai") + "] - " + q.title);
           lines.push(q.prompt);
           if (q.type === "mcq") {
@@ -2882,9 +3571,9 @@
               lines.push("  " + (LETTERS[oi] || "-") + ". " + o.text);
               if (o.isCorrect) ansL = LETTERS[oi] || "-";
             });
-            lines.push(ansL ? "=> Đáp án: " + ansL : "=> Đáp án: (PDF không kèm bảng đáp án)");
+            lines.push(ansL ? "=> Đáp án: " + ansL + aiTag : "=> Đáp án: (PDF không kèm bảng đáp án)");
           } else {
-            lines.push(hasAnswerKey(q) ? "=> Đáp án: " + (q.answer ? "Đúng" : "Sai") : "=> Đáp án: (chưa có)");
+            lines.push(hasAnswerKey(q) ? "=> Đáp án: " + (q.answer ? "Đúng" : "Sai") + aiTag : "=> Đáp án: (chưa có)");
           }
           if (q.explanation) lines.push("Giải thích: " + q.explanation);
           lines.push("");
@@ -2901,28 +3590,32 @@
         if (!state.deck) return;
         const body = state.deck.map((q, idx) => {
           const keyed = hasAnswerKey(q);
+          const src = getAnswerSource(q);
+          const aiNote = src === "ai" ? " <em>(AI giải)</em>" : "";
           if (q.type === "mcq") {
             const opts = q.options.map((o, oi) =>
               "<li>" + (LETTERS[oi] || "-") + ". " + escapeHtml(o.text) +
-              (keyed && o.isCorrect ? " <strong>(Đúng)</strong>" : "") + "</li>"
+              (keyed && o.isCorrect ? " <strong>(Đúng)</strong>" + aiNote : "") + "</li>"
             ).join("");
             return "<div class='q'><h3>Câu " + (idx + 1) + ": " + escapeHtml(q.title) + "</h3>" +
               "<p style='white-space:pre-line;'>" + escapeHtml(q.prompt) + "</p><ul>" + opts + "</ul>" +
-              (!keyed ? "<p class='note'>Chưa có bảng đáp án trong PDF gốc.</p>" : "") + "</div>";
+              (!keyed ? "<p class='note'>Chưa có bảng đáp án trong PDF gốc.</p>" : "") +
+              (q.explanation ? "<p class='exp'>" + escapeHtml(q.explanation) + "</p>" : "") + "</div>";
           }
           return "<div class='q'><h3>Câu " + (idx + 1) + " [Đúng/Sai]: " + escapeHtml(q.title) + "</h3>" +
             "<p style='white-space:pre-line;'>" + escapeHtml(q.prompt) + "</p>" +
-            (keyed ? "<p><strong>Đáp án: " + (q.answer ? "Đúng" : "Sai") + "</strong></p>" : "") + "</div>";
+            (keyed ? "<p><strong>Đáp án: " + (q.answer ? "Đúng" : "Sai") + "</strong>" + aiNote + "</p>" : "") +
+            (q.explanation ? "<p class='exp'>" + escapeHtml(q.explanation) + "</p>" : "") + "</div>";
         }).join("");
         const doc = "<!DOCTYPE html><html lang='vi'><head><meta charset='UTF-8'><title>Đề ôn tập StudyDeck PDF</title>" +
           "<style>body{font-family:Roboto,'Noto Sans','DejaVu Sans',Arial,sans-serif;max-width:780px;margin:20px auto;padding:0 12px;font-size:13px;line-height:1.5;color:#111}" +
-          ".q{border-bottom:1px solid #ddd;padding:10px 0}h3{margin:0 0 4px;font-size:13px;color:#1d4ed8}ul{margin:4px 0;padding-left:20px}.note{color:#b45309;font-size:12px}</style></head>" +
+          ".q{border-bottom:1px solid #ddd;padding:10px 0}h3{margin:0 0 4px;font-size:13px;color:#1d4ed8}ul{margin:4px 0;padding-left:20px}.note{color:#b45309;font-size:12px}.exp{color:#475569;font-size:12px;white-space:pre-line}</style></head>" +
           "<body><h1>StudyDeck PDF — Đề ôn tập</h1>" + body + "</body></html>";
         downloadBlob(doc, "studydeck-print.html", "text/html;charset=utf-8");
       }
 
       /* =========================================================
-         9. CANVAS 2D THÍCH ỨNG PHẦN CỨNG (0–5–10 PHÚT, 30 FPS)
+         10. CANVAS 2D THÍCH ỨNG PHẦN CỨNG (0–5–10 PHÚT, 30 FPS)
          ========================================================= */
       function createCanvasEngine(canvas) {
         const ctx = canvas.getContext("2d", { alpha: false });
@@ -3179,7 +3872,7 @@
       const fxEngine = createCanvasEngine($("bgCanvas"));
 
       /* =========================================================
-         10. ĐĂNG KÝ SERVICE WORKER (PWA) & SỰ KIỆN
+         11. ĐĂNG KÝ SERVICE WORKER (PWA) & SỰ KIỆN
          ========================================================= */
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
@@ -3227,6 +3920,7 @@
 
       els.clearDriveBtn.addEventListener("click", () => {
         cancelPolling();
+        if (state.aiAbort) state.aiAbort.abort();
         els.driveUrlInput.value = "";
         state.driveId = "";
         state.driveUrl = "";
@@ -3269,6 +3963,17 @@
         }
       });
 
+      els.aiModeSelect.addEventListener("change", () => { syncAiModeUi(); saveAiSettings(); });
+      els.aiAutoSolveChk.addEventListener("change", saveAiSettings);
+      els.aiSaveBtn.addEventListener("click", saveAiSettings);
+      els.aiClearKeyBtn.addEventListener("click", clearAiKey);
+      els.aiLoadModelsBtn.addEventListener("click", loadAvailableModels);
+      els.aiSolveBtn.addEventListener("click", () => solveMissingWithAi({ rerenderResults: false }));
+      els.resAiSolveBtn.addEventListener("click", () => solveMissingWithAi({ rerenderResults: true }));
+      els.aiCancelBtn.addEventListener("click", () => {
+        if (state.aiAbort) state.aiAbort.abort();
+      });
+
       els.runProxyBtn.addEventListener("click", runProxyMode);
       els.runGhBtn.addEventListener("click", runGitHubActionsMode);
       els.cancelJobBtn.addEventListener("click", () => {
@@ -3283,7 +3988,7 @@
       els.runPasteBtn.addEventListener("click", runPasteText);
       els.fillSampleBtn.addEventListener("click", () => {
         els.pasteTextInput.value = [
-          "Câu 1: Phương pháp nào sau đây dùng để điều chế đồng (II) sunfat trong công nghiệp?",
+          "Câu 1: Phương pháp nào sau đây dùng để điều chế đồng (II) sunfat trong phòng thí nghiệm?",
           "A. Ngâm Cu trong dung dịch H₂SO₄ loãng",
           "B.CO₂ + H₂O → H₂CO₃",
           "C. Cho CuO tác dụng với dung dịch H₂SO₄ loãng",
@@ -3293,10 +3998,8 @@
           "Câu 2: Vận tốc của vật chuyển động thẳng đều có đặc điểm nào sau đây?",
           "A. Độ lớn tăng đều theo thời gian   B. Không đổi theo thời gian",
           "C. Luôn giảm về 0   D. Phụ thuộc vào khối lượng vật",
-          "Đáp án: B",
           "Câu 3: Phương trình x² − 4 = 0 có các nghiệm là:",
-          "A. x = 2   B. x = −2   C. Cả A và B đều đúng   D. Vô nghiệm",
-          "Đáp án: C"
+          "A. x = 2   B. x = −2   C. Cả A và B đều đúng   D. Vô nghiệm"
         ].join("\n");
       });
 
@@ -3321,6 +4024,7 @@
 
       window.addEventListener("pagehide", () => {
         cancelPolling();
+        if (state.aiAbort) state.aiAbort.abort();
         if (fxEngine) fxEngine.stop();
         if (state.worker) {
           state.worker.terminate();
