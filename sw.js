@@ -1,7 +1,7 @@
 "use strict";
 
-const APP_CACHE = "studydeck-app-v1";
-const CDN_CACHE = "studydeck-cdn-v1";
+const APP_CACHE = "studydeck-app-v2"; // Tăng số (v2 -> v3 -> v4...) mỗi lần đẩy bản vá
+const CDN_CACHE = "studydeck-cdn-v1"; // Chỉ tăng khi đổi phiên bản pdf.js trên CDN
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -12,7 +12,18 @@ const APP_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(APP_CACHE)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) =>
+        Promise.all(
+          APP_SHELL.map(async (asset) => {
+            // cache: "reload" ép bỏ qua HTTP cache của trình duyệt
+            const res = await fetch(asset, { cache: "reload" });
+            if (!res.ok) {
+              throw new Error(`Không tải được ${asset}: HTTP ${res.status}`);
+            }
+            await cache.put(asset, res);
+          })
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -70,36 +81,48 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Same-origin: HTML ưu tiên mạng để tự cập nhật bản mới khi push GitHub
+  // Same-origin: Network-First kèm cache: "no-cache" để luôn kiểm tra bản mới
   if (url.origin === self.location.origin) {
     if (req.mode === "navigate") {
       event.respondWith(
-        fetch(req)
+        // Dùng req.url thay vì new Request(req, ...) để tránh TypeError khi mode là "navigate"
+        fetch(req.url, { cache: "no-cache" })
           .then((res) => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              caches.open(APP_CACHE).then((c) => c.put("./index.html", copy));
+            if (res && res.ok && res.type === "basic" && !res.redirected) {
+              const isIndex =
+                url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+              const writeCache = caches.open(APP_CACHE).then((c) =>
+                isIndex
+                  ? Promise.all([
+                      c.put("./index.html", res.clone()),
+                      c.put("./", res.clone())
+                    ])
+                  : c.put(req, res.clone())
+              );
+              return writeCache.catch(() => {}).then(() => res);
             }
             return res;
           })
-          .catch(() => caches.match("./index.html"))
+          .catch(() =>
+            caches.match(req).then((cached) => cached || caches.match("./index.html"))
+          )
       );
       return;
     }
 
     event.respondWith(
-      caches.match(req).then((cached) => {
-        const net = fetch(req)
-          .then((res) => {
-            if (res && res.ok && res.type === "basic") {
-              const copy = res.clone();
-              caches.open(APP_CACHE).then((c) => c.put(req, copy));
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || net;
-      })
+      fetch(req.url, { cache: "no-cache" })
+        .then((res) => {
+          if (res && res.ok && res.type === "basic" && !res.redirected) {
+            const copy = res.clone();
+            return caches.open(APP_CACHE)
+              .then((c) => c.put(req, copy))
+              .catch(() => {})
+              .then(() => res);
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
   }
 });
