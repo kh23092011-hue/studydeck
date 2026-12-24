@@ -4273,15 +4273,62 @@
       /* =========================================================
          11. ĐĂNG KÝ SERVICE WORKER (PWA) & SỰ KIỆN
          ========================================================= */
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js")
-            .then(() => { els.swStatusText.textContent = "PWA: Sẵn sàng offline sau lần tải đầu"; })
-            .catch(() => { els.swStatusText.textContent = "PWA: Chạy chế độ web thường"; });
-        });
-      } else {
-        els.swStatusText.textContent = "PWA: Trình duyệt không hỗ trợ SW";
+        if ("serviceWorker" in navigator) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+    let lastUpdateCheck = Date.now();
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      if (els.swStatusText) {
+        els.swStatusText.textContent = "PWA: Đang cập nhật bản mới...";
       }
+      window.location.reload();
+    });
+
+    const registerSW = () => {
+      navigator.serviceWorker
+        .register("./sw.js", { updateViaCache: "none" })
+        .then((reg) => {
+          if (els.swStatusText) {
+            els.swStatusText.textContent = "PWA: Sẵn sàng offline sau lần tải đầu";
+          }
+
+          if (reg.waiting && navigator.serviceWorker.controller) {
+            reg.waiting.postMessage({ type: "SKIP_WAITING" });
+          }
+
+          reg.update().catch(() => {});
+
+          document.addEventListener("visibilitychange", () => {
+            if (
+              document.visibilityState === "visible" &&
+              Date.now() - lastUpdateCheck > 60000
+            ) {
+              lastUpdateCheck = Date.now();
+              reg.update().catch(() => {});
+            }
+          });
+        })
+        .catch(() => {
+          if (els.swStatusText) {
+            els.swStatusText.textContent = "PWA: Chạy chế độ web thường";
+          }
+        });
+    };
+
+    if (document.readyState === "complete") {
+      registerSW();
+    } else {
+      window.addEventListener("load", registerSW, { once: true });
+    }
+  } else {
+    if (els.swStatusText) {
+      els.swStatusText.textContent = "PWA: Trình duyệt không hỗ trợ SW";
+    }
+        }
+      
 
       window.addEventListener("beforeinstallprompt", (ev) => {
         ev.preventDefault();
