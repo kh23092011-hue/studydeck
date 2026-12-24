@@ -1,0 +1,474 @@
+{
+  "jobId": "job_1798087147846_zkj4ca",
+  "status": "done",
+  "source": "github-actions-pymupdf",
+  "createdAt": "2026-12-24T04:39:28.083199+00:00",
+  "meta": {
+    "fileId": "1bevy8Tj9ik1bdhuToTbhye3PvOWoSKnT",
+    "pages": 6,
+    "pagesProcessed": 6,
+    "lessonsFound": 5,
+    "mcqCount": 12,
+    "tfCount": 8,
+    "trimmedCount": 0,
+    "filteredCount": 1396,
+    "dedupCount": 8,
+    "warning": ""
+  },
+  "lessons": [
+    {
+      "name": "TRUNG TÂM GDNN- GDTX KHU VỰC 1",
+      "factCount": 1
+    },
+    {
+      "name": "PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN",
+      "factCount": 32
+    },
+    {
+      "name": "PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI",
+      "factCount": 15
+    },
+    {
+      "name": "PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN",
+      "factCount": 17
+    },
+    {
+      "name": "PHẦN IV. CÂU HỎI TỰ LUẬN",
+      "factCount": 5
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_1",
+      "type": "tf",
+      "lesson": "PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN",
+      "title": "Nhận định: Khoảng cách CA bằng",
+      "prompt": "Khoảng cách CA bằng bao nhiêu mét? ( làm tròn đến hàng đơn vị).",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Khoảng cách CA bằng bao nhiêu mét? ( làm tròn đến hàng đơn vị)"
+    },
+    {
+      "id": "q_2",
+      "type": "mcq",
+      "lesson": "PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN",
+      "title": "Khái niệm: Câu 6: Bác Năm",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "bán kính đường tròn ngoại tiếp",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "ma)u so\u0007 liệu sau:",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "chọn một phương án",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "Câu 6: Bác Năm dự định trồng ngô và đậu xanh trên một mảnh đất có diện tích 8 hecta (ha)",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Câu 6: Bác Năm dự định trồng ngô và đậu xanh trên một mảnh đất có diện tích 8 hecta (ha)"
+    },
+    {
+      "id": "q_3",
+      "type": "mcq",
+      "lesson": "PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI",
+      "title": "Khái niệm: d) Số phần tử",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "d) Số phần tử của tập A gấp 4 lần số phần tử của tập hợp B",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "có thể sử dụng không quá 180 ngày công cho",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "số lạng thịt",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "bán kính đường tròn ngoại tiếp",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "d) Số phần tử của tập A gấp 4 lần số phần tử của tập hợp B"
+    },
+    {
+      "id": "q_4",
+      "type": "mcq",
+      "lesson": "PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN",
+      "title": "Khái niệm: Sai số tuyệt đối",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "ma)u so\u0007 liệu sau:",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Sai số tuyệt đối của số gần đúng a là:",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "có thể sử dụng không quá 180 ngày công cho",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "đường, bột mì, trứng, mứt bí, lạp xưởng,",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Sai số tuyệt đối của số gần đúng a là:"
+    },
+    {
+      "id": "q_5",
+      "type": "mcq",
+      "lesson": "PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN",
+      "title": "Khái niệm: Phương sai của bảng",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "ma)u so\u0007 liệu sau:",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Trường TC Kinh tế - Kỹ thuật Số 2",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Phương sai của bảng phân bố tần số đã cho là:",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "chọn một phương án",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Phương sai của bảng phân bố tần số đã cho là:"
+    },
+    {
+      "id": "q_6",
+      "type": "tf",
+      "lesson": "PHẦN IV. CÂU HỎI TỰ LUẬN",
+      "title": "Nhận định: Gọi ,x y lần lượt",
+      "prompt": "Gọi ,x y lần lượt là số lạng thịt.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Gọi ,x y lần lượt là số lạng thịt"
+    },
+    {
+      "id": "q_7",
+      "type": "mcq",
+      "lesson": "PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI",
+      "title": "Khái niệm: Thí sinh trả lời",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "bán kính đường tròn ngoại tiếp",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Trường TC Kinh tế - Kỹ thuật Số 2",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Thí sinh trả lời từ câu 1 đến câu 10",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "ma)u so\u0007 liệu sau:",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Thí sinh trả lời từ câu 1 đến câu 10"
+    },
+    {
+      "id": "q_8",
+      "type": "mcq",
+      "lesson": "PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN",
+      "title": "Khái niệm: Câu 17: Cho hình",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "chọn một phương án",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "ma)u so\u0007 liệu sau:",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Câu 17: Cho hình bình hành ABCD",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "số lạng thịt",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Câu 17: Cho hình bình hành ABCD"
+    },
+    {
+      "id": "q_9",
+      "type": "mcq",
+      "lesson": "PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN",
+      "title": "Khái niệm: bánh nướng lãi 8000",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "có thể sử dụng không quá 180 ngày công cho",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "đường, bột mì, trứng, mứt bí, lạp xưởng,",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "bánh nướng lãi 8000 đồng, mỗi chiếc bánh dẻo lãi 6000 đồng, Hãy lập kế hoạch sản xuất cho xí",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "Trường TC Kinh tế - Kỹ thuật Số 2",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "bánh nướng lãi 8000 đồng, mỗi chiếc bánh dẻo lãi 6000 đồng, Hãy lập kế hoạch sản xuất cho xí"
+    },
+    {
+      "id": "q_10",
+      "type": "mcq",
+      "lesson": "PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN",
+      "title": "Khái niệm: Sau 2 tua$n, 5",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "bán kính đường tròn ngoại tiếp",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "chọn một phương án",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Trường TC Kinh tế - Kỹ thuật Số 2",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "Sau 2 tua$n, 5 hạt đậu đã nảy ma$m và",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "Sau 2 tua$n, 5 hạt đậu đã nảy ma$m và"
+    },
+    {
+      "id": "q_11",
+      "type": "tf",
+      "lesson": "PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI",
+      "title": "Nhận định: a) Các số tự",
+      "prompt": "a) Các số tự nhiên lẻ có một chữ số đều không thuộc tập hợp A.",
+      "answer": false,
+      "explanation": "Sai — nhận định đúng là: a) Các số tự nhiên lẻ có một chữ số đều thuộc tập hợp A"
+    },
+    {
+      "id": "q_12",
+      "type": "mcq",
+      "lesson": "PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN",
+      "title": "Khái niệm: Xí nghiệp đã nhập",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Xí nghiệp đã nhập về 600 kg bột mì và 240 kg đường, các nguyên liệu khác luôn đáp ứng được số",
+          "isCorrect": true
+        },
+        {
+          "id": "o_2",
+          "text": "chọn một phương án",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "ma)u so\u0007 liệu sau:",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "số lạng thịt",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Xí nghiệp đã nhập về 600 kg bột mì và 240 kg đường, các nguyên liệu khác luôn đáp ứng được số"
+    },
+    {
+      "id": "q_13",
+      "type": "tf",
+      "lesson": "PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN",
+      "title": "Nhận định: Câu 16: Cho hình",
+      "prompt": "Câu 16: Cho hình bình hành ABGE.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Câu 16: Cho hình bình hành ABGE"
+    },
+    {
+      "id": "q_14",
+      "type": "mcq",
+      "lesson": "PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI",
+      "title": "Khái niệm: { 3; 2; 1;0;1;2;3};",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "Trường TC Kinh tế - Kỹ thuật Số 2",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "{ 3; 2; 1;0;1;2;3};",
+          "isCorrect": true
+        },
+        {
+          "id": "o_3",
+          "text": "số lạng thịt",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "bán kính đường tròn ngoại tiếp",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "{ 3; 2; 1;0;1;2;3};"
+    },
+    {
+      "id": "q_15",
+      "type": "mcq",
+      "lesson": "PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI",
+      "title": "Khái niệm: c) Tập hợp A",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN II. TRẮC NGHIỆM LỰA CHỌN ĐÚNG - SAI\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "có thể sử dụng không quá 180 ngày công cho",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Trường TC Kinh tế - Kỹ thuật Số 2",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "đường, bột mì, trứng, mứt bí, lạp xưởng,",
+          "isCorrect": false
+        },
+        {
+          "id": "o_4",
+          "text": "c) Tập hợp A có 4 phần tử",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "c) Tập hợp A có 4 phần tử"
+    },
+    {
+      "id": "q_16",
+      "type": "tf",
+      "lesson": "PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN",
+      "title": "Nhận định: Thí sinh trả lời",
+      "prompt": "Thí sinh trả lời từ câu 1 đến câu 24.",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Thí sinh trả lời từ câu 1 đến câu 24"
+    },
+    {
+      "id": "q_17",
+      "type": "tf",
+      "lesson": "PHẦN IV. CÂU HỎI TỰ LUẬN",
+      "title": "Nhận định: ;a b là các",
+      "prompt": ";a b không phải là các số nguyên dương.",
+      "answer": false,
+      "explanation": "Sai — nhận định đúng là: ;a b là các số nguyên dương"
+    },
+    {
+      "id": "q_18",
+      "type": "mcq",
+      "lesson": "PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN",
+      "title": "Khái niệm: Câu 19: Trên đường",
+      "prompt": "Nội dung nào phù hợp với kiến thức trong bài \"PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN\"?",
+      "options": [
+        {
+          "id": "o_1",
+          "text": "ma)u so\u0007 liệu sau:",
+          "isCorrect": false
+        },
+        {
+          "id": "o_2",
+          "text": "Trường TC Kinh tế - Kỹ thuật Số 2",
+          "isCorrect": false
+        },
+        {
+          "id": "o_3",
+          "text": "Câu 19: Trên đường thẳng MN lấy điểm P sao cho",
+          "isCorrect": true
+        },
+        {
+          "id": "o_4",
+          "text": "số lạng thịt",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Câu 19: Trên đường thẳng MN lấy điểm P sao cho"
+    },
+    {
+      "id": "q_19",
+      "type": "tf",
+      "lesson": "PHẦN III. CÂU HỎI TRẮC NGHIỆM TRẢ LỜI NGẮN",
+      "title": "Nhận định: Mỗi chiếc bánh nướng",
+      "prompt": "Mỗi chiếc bánh nướng không cần 120 g bột mì, 60 g đường.",
+      "answer": false,
+      "explanation": "Sai — nhận định đúng là: Mỗi chiếc bánh nướng cần 120 g bột mì, 60 g đường"
+    },
+    {
+      "id": "q_20",
+      "type": "tf",
+      "lesson": "PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN",
+      "title": "Nhận định: Tìm độ lệch chuẩn",
+      "prompt": "Tìm độ lệch chuẩn δ của bảng số liệu trên (làm tròn đến hàng phần trăm).",
+      "answer": true,
+      "explanation": "Đúng theo nội dung bài học: Tìm độ lệch chuẩn δ của bảng số liệu trên (làm tròn đến hàng phần trăm)"
+    }
+  ]
+}
